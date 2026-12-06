@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style Clone Video Workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout idea: the job drawn as an editing timeline. Each step is a clip; the colour stripe says whose turn it is. */
+  :root {
+    --paper: #f1f4ef;
+    --panel: #ffffff;
+    --ink: #18222d;
+    --soft: #5a6773;
+    --line: #d5dcd6;
+    --you: #d98a00;
+    --claude: #17786b;
+    --done: #2f7d4f;
+    --wait: #b4472e;
+    --display: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+    --body: "Atkinson Hyperlegible", Verdana, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      color-scheme: dark;
+      --paper: #121a21; --panel: #1b262f; --ink: #edf2ee; --soft: #a3b0b8; --line: #30404b;
+      --you: #f2b33d; --claude: #45b8a6; --done: #6cc48d; --wait: #f08a70;
+    }
+  }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --paper: #121a21; --panel: #1b262f; --ink: #edf2ee; --soft: #a3b0b8; --line: #30404b;
+    --you: #f2b33d; --claude: #45b8a6; --done: #6cc48d; --wait: #f08a70;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--paper); color: var(--ink); font: 400 16px/1.45 var(--body); padding: 28px 16px 40px; }
+  main { max-width: 980px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+  h1 { font: 800 clamp(28px, 5vw, 44px)/1.05 var(--display); text-wrap: balance; }
+  h2 { font: 800 20px/1.2 var(--display); text-wrap: balance; }
+  .lede { max-width: 62ch; color: var(--soft); font-size: 18px; margin-top: 8px; }
+  .lede b { color: var(--ink); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--soft); }
+  .key { display: inline-flex; align-items: center; gap: 7px; }
+  .sw { width: 22px; height: 10px; border-radius: 3px; }
+  .sw.you { background: var(--you); } .sw.claude { background: var(--claude); }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.done { background: var(--done); } .dot.wait { background: var(--wait); }
+
+  .track { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; list-style: none; padding: 0; }
+  .clip { background: var(--panel); border: 1px solid var(--line); border-top: 8px solid var(--claude); border-radius: 10px;
+          padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; }
+  .clip.you { border-top-color: var(--you); }
+  .clip.both { border-top: 0; padding-top: 20px; background: linear-gradient(90deg, var(--you) 50%, var(--claude) 50%) top / 100% 8px no-repeat, var(--panel); }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .n { font: 800 30px/1 var(--display); font-variant-numeric: tabular-nums; }
+  .who { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--soft); }
+  .clip h3 { font: 800 18px/1.2 var(--display); }
+  .clip p { font-size: 15px; color: var(--soft); }
+  .status { margin-top: auto; padding-top: 6px; font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 7px; }
+  .status.done { color: var(--done); } .status.wait { color: var(--wait); }
+
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+  .box { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+  .loop { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-weight: 700; font-size: 15px; }
+  .loop span { border: 2px solid var(--line); border-radius: 999px; padding: 4px 12px; }
+  .loop span.you { border-color: var(--you); } .loop span.claude { border-color: var(--claude); }
+  .loop i { font-style: normal; color: var(--soft); }
+  .box p, .box li { font-size: 15px; color: var(--soft); }
+  .box ol { padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+  .box li b { color: var(--ink); }
+  footer { font-size: 13px; color: var(--soft); max-width: 70ch; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>How we copy a video style and make Pitou AI videos</h1>
+    <p class="lede">Think of a cake you loved at a party. You can't take that cake home, but you can <b>work out the recipe</b>, swap in <b>your own flavours</b>, and bake as many as you like. We do the same with a video: copy how it is <b>made</b>, never what it <b>says or shows</b>.</p>
+  </header>
+
+  <div class="legend" aria-label="How to read this page">
+    <span class="key"><span class="sw you"></span>Your turn</span>
+    <span class="key"><span class="sw claude"></span>Claude's turn</span>
+    <span class="key"><span class="dot done"></span>Finished</span>
+    <span class="key"><span class="dot wait"></span>Waiting</span>
+  </div>
+
+  <ol class="track">
+    <li class="clip you"><div class="top"><span class="n">1</span><span class="who">You</span></div>
+      <h3>Pick a video you like</h3><p>Upload the file. That is the cake we taste.</p>
+      <div class="status done"><span class="dot done"></span>Done, 35 second clip</div></li>
+    <li class="clip"><div class="top"><span class="n">2</span><span class="who">Claude</span></div>
+      <h3>Watch it picture by picture</h3><p>Claude looks at 2 pictures from every second and notes each cut, word and drawing.</p>
+      <div class="status done"><span class="dot done"></span>Done, 7 cuts found</div></li>
+    <li class="clip"><div class="top"><span class="n">3</span><span class="who">Claude</span></div>
+      <h3>Write the recipe card</h3><p>The rules get saved in a folder called a preset: where words sit, how fast things change, which shapes appear.</p>
+      <div class="status done"><span class="dot done"></span>Done, saved as explainer-split</div></li>
+    <li class="clip both"><div class="top"><span class="n">4</span><span class="who">You, then Claude</span></div>
+      <h3>Add your flavours</h3><p>You give the Pitou AI colours. Claude paints them into the recipe.</p>
+      <div class="status wait"><span class="dot wait"></span>Waiting for your colours</div></li>
+    <li class="clip both"><div class="top"><span class="n">5</span><span class="who">Claude, then you</span></div>
+      <h3>Write the words</h3><p>Claude drafts the script in English and Khmer. You check the Khmer reads naturally.</p>
+      <div class="status wait"><span class="dot wait"></span>Draft ready, Khmer needs your check</div></li>
+    <li class="clip you"><div class="top"><span class="n">6</span><span class="who">You</span></div>
+      <h3>Record the voice</h3><p>Read the script out loud, once in each language, and upload the sound.</p>
+      <div class="status wait"><span class="dot wait"></span>Not started</div></li>
+    <li class="clip"><div class="top"><span class="n">7</span><span class="who">Claude</span></div>
+      <h3>Build the video</h3><p>Claude draws every picture, lines the words up with your voice, and glues it into one video file.</p>
+      <div class="status wait"><span class="dot wait"></span>Silent 21 second draft made</div></li>
+    <li class="clip you"><div class="top"><span class="n">8</span><span class="who">You</span></div>
+      <h3>Watch and post</h3><p>If you like it, post it. If not, say what to change and Claude rebuilds it.</p>
+      <div class="status wait"><span class="dot wait"></span>Not started</div></li>
+  </ol>
+
+  <div class="two">
+    <section class="box">
+      <h2>Every video after the first is shorter</h2>
+      <p>The recipe card is already written, so steps 1 to 4 are skipped. Each new video is only this loop:</p>
+      <div class="loop"><span class="you">Topic</span><i>then</i><span class="claude">Words</span><i>then</i><span class="you">Voice</span><i>then</i><span class="claude">Build</span><i>then</i><span class="you">Post</span></div>
+      <p>The silent draft took about 25 seconds to build once the words were written.</p>
+    </section>
+    <section class="box">
+      <h2>Your three jobs right now</h2>
+      <ol>
+        <li><b>Send the Pitou AI colours</b> so the green and orange can go.</li>
+        <li><b>Read the Khmer captions</b> and fix any odd wording.</li>
+        <li><b>Record the voice</b> in English and Khmer and upload it.</li>
+      </ol>
+    </section>
+  </div>
+
+  <footer>Want a second style? Start again at step 1 with a new video. Links to YouTube, TikTok and Instagram can't be opened from this workspace, so the video has to be uploaded as a file.</footer>
+</main>
+</body>
+</html>
