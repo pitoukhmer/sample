@@ -1,6 +1,6 @@
 {
-  "_note": "First draft. Graphics only; add voiceover with --audio. Caption times are estimates to retime against the recorded voice.",
-  "duration": 21,
+  "_note": "Graphics only. Captions and scenes are timed to videos/audio/style-clone.km.mp3 from its pauses; no word-level check was done.",
+  "duration": 22.8,
   "fps": 30,
   "captionY": {
     "split": 34.7,
@@ -9,12 +9,12 @@
   "scenes": [
     {
       "start": 0,
-      "end": 4,
+      "end": 4.29,
       "layout": "full",
       "elements": [
         {
           "type": "compare",
-          "at": 0,
+          "at": 0.0,
           "y": 150,
           "left": "Aa",
           "leftLabel": "របស់គេ",
@@ -25,19 +25,19 @@
       ]
     },
     {
-      "start": 4,
-      "end": 9.5,
+      "start": 4.29,
+      "end": 11.07,
       "layout": "full",
       "elements": [
         {
           "type": "pill",
-          "at": 4,
+          "at": 4.29,
           "y": 110,
           "text": "វីដេអូគំរូ ១"
         },
         {
           "type": "cards",
-          "at": 4.2,
+          "at": 4.54,
           "y": 190,
           "items": [
             "A",
@@ -50,31 +50,31 @@
         },
         {
           "type": "chips",
-          "at": 6.6,
+          "at": 7.23,
           "y": 456,
           "items": [
             "CUT",
             "CAPTION",
             "GRAPHIC"
           ],
-          "stagger": 0.9
+          "stagger": 1.38
         }
       ]
     },
     {
-      "start": 9.5,
-      "end": 14,
+      "start": 11.07,
+      "end": 15.86,
       "layout": "full",
       "elements": [
         {
           "type": "pill",
-          "at": 9.5,
+          "at": 11.07,
           "y": 110,
           "text": "រក្សាទុកជា preset"
         },
         {
           "type": "list",
-          "at": 10,
+          "at": 11.6,
           "y": 190,
           "items": [
             "captions.json",
@@ -87,30 +87,30 @@
       ]
     },
     {
-      "start": 14,
-      "end": 18,
+      "start": 15.86,
+      "end": 19.54,
       "layout": "full",
       "elements": [
         {
           "type": "terminal",
-          "at": 14,
+          "at": 15.86,
           "y": 150,
           "command": "render script.json",
           "cps": 16,
           "lines": [
             {
-              "at": 1.8,
-              "text": "630 frames"
+              "at": 1.84,
+              "text": "684 frames"
             },
             {
-              "at": 2.6,
+              "at": 2.58,
               "text": "video.mp4"
             }
           ]
         },
         {
           "type": "grid",
-          "at": 16,
+          "at": 17.88,
           "y": 370,
           "count": 5,
           "stagger": 0.2
@@ -118,20 +118,20 @@
       ]
     },
     {
-      "start": 18,
-      "end": 21,
+      "start": 19.54,
+      "end": 22.8,
       "layout": "full",
       "elements": [
         {
           "type": "tiles",
-          "at": 18,
+          "at": 19.54,
           "y": 170,
           "lead": "តាមដាន",
           "word": "PITOU"
         },
         {
           "type": "pill",
-          "at": 18.8,
+          "at": 20.41,
           "y": 380,
           "text": "AI"
         }
@@ -144,75 +144,75 @@
       "text": "ខ្ញុំចម្លង"
     },
     {
-      "t": 0.8,
+      "t": 0.76,
       "text": "ស្ទីលកាត់តវីដេអូ"
     },
     {
-      "t": 2.0,
+      "t": 1.99,
       "text": "ដោយមិនបើក"
     },
     {
-      "t": 2.9,
+      "t": 2.68,
       "text": "កម្មវិធីកាត់ត"
     },
     {
-      "t": 4.0,
+      "t": 4.29,
       "text": "ខ្ញុំឲ្យ Claude Code"
     },
     {
-      "t": 5.1,
+      "t": 5.74,
       "text": "វីដេអូគំរូមួយ"
     },
     {
-      "t": 6.6,
+      "t": 7.23,
       "text": "វាកត់គ្រប់ការកាត់"
     },
     {
-      "t": 7.5,
+      "t": 8.78,
       "text": "គ្រប់អក្សររត់"
     },
     {
-      "t": 8.4,
+      "t": 9.98,
       "text": "គ្រប់ក្រាហ្វិក"
     },
     {
-      "t": 9.5,
+      "t": 11.07,
       "text": "រួចរក្សាទុក"
     },
     {
-      "t": 10.4,
+      "t": 11.98,
       "text": "ស្ទីលទាំងមូល"
     },
     {
-      "t": 11.6,
+      "t": 12.97,
       "text": "ជា preset មួយ"
     },
     {
-      "t": 12.8,
+      "t": 14.04,
       "text": "ប្រើម្ដងទៀតបាន"
     },
     {
-      "t": 14.0,
+      "t": 15.86,
       "text": "ឥឡូវខ្ញុំសរសេរ"
     },
     {
-      "t": 15.0,
+      "t": 17.0,
       "text": "ស្គ្រីប"
     },
     {
-      "t": 16.0,
+      "t": 17.57,
       "text": "វាបង្កើត"
     },
     {
-      "t": 17.0,
+      "t": 18.22,
       "text": "វីដេអូឲ្យ"
     },
     {
-      "t": 18.0,
+      "t": 19.54,
       "text": "តាមដាន Pitou AI"
     },
     {
-      "t": 19.4,
+      "t": 21.01,
       "text": "មើលរបៀបធ្វើ"
     }
   ]

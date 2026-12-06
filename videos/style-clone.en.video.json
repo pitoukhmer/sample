@@ -1,6 +1,6 @@
 {
-  "_note": "First draft. Graphics only; add voiceover with --audio. Caption times are estimates to retime against the recorded voice.",
-  "duration": 21,
+  "_note": "Graphics only. Captions and scenes are timed to videos/audio/style-clone.en.mp3 from its pauses; no word-level check was done.",
+  "duration": 19.5,
   "fps": 30,
   "captionY": {
     "split": 34.7,
@@ -9,12 +9,12 @@
   "scenes": [
     {
       "start": 0,
-      "end": 4,
+      "end": 3.98,
       "layout": "full",
       "elements": [
         {
           "type": "compare",
-          "at": 0,
+          "at": 0.0,
           "y": 150,
           "left": "Aa",
           "leftLabel": "THEIR EDIT",
@@ -25,13 +25,13 @@
       ]
     },
     {
-      "start": 4,
-      "end": 9.5,
+      "start": 3.98,
+      "end": 9.97,
       "layout": "full",
       "elements": [
         {
           "type": "pill",
-          "at": 4,
+          "at": 3.98,
           "y": 110,
           "text": "1 reference video"
         },
@@ -50,31 +50,31 @@
         },
         {
           "type": "chips",
-          "at": 6.6,
+          "at": 6.61,
           "y": 456,
           "items": [
             "CUT",
             "CAPTION",
             "GRAPHIC"
           ],
-          "stagger": 0.9
+          "stagger": 1.24
         }
       ]
     },
     {
-      "start": 9.5,
-      "end": 14,
+      "start": 9.97,
+      "end": 13.44,
       "layout": "full",
       "elements": [
         {
           "type": "pill",
-          "at": 9.5,
+          "at": 9.97,
           "y": 110,
           "text": "saved as a preset"
         },
         {
           "type": "list",
-          "at": 10,
+          "at": 10.36,
           "y": 190,
           "items": [
             "captions.json",
@@ -87,30 +87,30 @@
       ]
     },
     {
-      "start": 14,
-      "end": 18,
+      "start": 13.44,
+      "end": 16.58,
       "layout": "full",
       "elements": [
         {
           "type": "terminal",
-          "at": 14,
+          "at": 13.44,
           "y": 150,
           "command": "render script.json",
           "cps": 16,
           "lines": [
             {
-              "at": 1.8,
-              "text": "630 frames"
+              "at": 1.57,
+              "text": "585 frames"
             },
             {
-              "at": 2.6,
+              "at": 2.2,
               "text": "video.mp4"
             }
           ]
         },
         {
           "type": "grid",
-          "at": 16,
+          "at": 15.17,
           "y": 370,
           "count": 5,
           "stagger": 0.2
@@ -118,20 +118,20 @@
       ]
     },
     {
-      "start": 18,
-      "end": 21,
+      "start": 16.58,
+      "end": 19.5,
       "layout": "full",
       "elements": [
         {
           "type": "tiles",
-          "at": 18,
+          "at": 16.58,
           "y": 170,
           "lead": "follow",
           "word": "PITOU"
         },
         {
           "type": "pill",
-          "at": 18.8,
+          "at": 17.36,
           "y": 380,
           "text": "AI"
         }
@@ -144,75 +144,75 @@
       "text": "I copied"
     },
     {
-      "t": 0.8,
+      "t": 0.53,
       "text": "an editing style"
     },
     {
-      "t": 2.0,
+      "t": 1.58,
       "text": "without opening"
     },
     {
-      "t": 2.9,
+      "t": 2.57,
       "text": "an editing app"
     },
     {
-      "t": 4.0,
+      "t": 3.98,
       "text": "I gave Claude Code"
     },
     {
-      "t": 5.1,
+      "t": 5.05,
       "text": "one reference video"
     },
     {
-      "t": 6.6,
+      "t": 6.61,
       "text": "It mapped every cut"
     },
     {
-      "t": 7.5,
+      "t": 8.06,
       "text": "every caption"
     },
     {
-      "t": 8.4,
+      "t": 9.1,
       "text": "every graphic"
     },
     {
-      "t": 9.5,
+      "t": 9.97,
       "text": "then saved"
     },
     {
-      "t": 10.4,
+      "t": 10.64,
       "text": "the whole look"
     },
     {
-      "t": 11.6,
+      "t": 11.58,
       "text": "as a preset"
     },
     {
-      "t": 12.8,
+      "t": 12.31,
       "text": "I can reuse"
     },
     {
-      "t": 14.0,
+      "t": 13.44,
       "text": "Now I write"
     },
     {
-      "t": 15.0,
+      "t": 14.11,
       "text": "a script"
     },
     {
-      "t": 16.0,
+      "t": 14.6,
       "text": "and it renders"
     },
     {
-      "t": 17.0,
+      "t": 15.46,
       "text": "the video"
     },
     {
-      "t": 18.0,
+      "t": 16.58,
       "text": "Follow Pitou AI"
     },
     {
-      "t": 19.4,
+      "t": 17.71,
       "text": "for the full setup"
     }
   ]
