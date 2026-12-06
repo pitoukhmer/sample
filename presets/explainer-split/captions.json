@@ -1,0 +1,13 @@
+{
+  "wordsPerChunk": [2, 3],
+  "case": "sentence",
+  "font": "Inter",
+  "weight": 800,
+  "sizePctOfWidth": 5.6,
+  "position": { "split": "boundary between graphic and face (about 35% from top)", "full": "about 52% from top" },
+  "yPct": { "split": 34.7, "full": 51.5 },
+  "align": "center",
+  "animation": "hard swap, no pop, no highlight colour",
+  "avgChunkSeconds": 0.55,
+  "punctuation": "none"
+}

@@ -1,0 +1,7 @@
+{
+  "_note": "Reference palette measured from the source clip. Replace 'brand' with your own colours; everything else derives from it.",
+  "brand": { "bgTop": "#5f9482", "bgBottom": "#18655e", "accent": "#f2603c", "ink": "#12122a" },
+  "caption": { "fill": "#ffffff", "shadow": "rgba(0,0,0,0.75)" },
+  "card": { "light": "#ffffff", "dark": "#14141a", "terminalText": "#e8e8ee", "terminalOk": "#58d68d" },
+  "tags": ["#f2603c", "#7c4dff", "#3b82f6"]
+}

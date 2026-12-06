@@ -1,0 +1,12 @@
+{
+  "measured": { "duration": 34.86, "layoutCuts": [3.63, 4.7, 6.77, 12.8, 17.2, 26.97, 32.3], "avgSectionSeconds": 4.36 },
+  "structure": [
+    { "t": "0-7s", "layout": "split", "role": "hook: claim spoken to camera, proof graphic on top" },
+    { "t": "7-32s", "layout": "full", "role": "how it works: one graphic idea per sentence, voice continues" },
+    { "t": "32-35s", "layout": "split", "role": "call to action: one keyword in letter tiles, face returns" }
+  ],
+  "betweenLayouts": "hard cut",
+  "insideSection": "elements build in one at a time on the spoken word: fade + 12px rise, 0.25s, ease-out",
+  "graphicChangeEverySeconds": [0.8, 1.5],
+  "neverUsed": ["zoom punch-ins on the face", "whip pans", "glitch", "b-roll footage", "emoji captions"]
+}

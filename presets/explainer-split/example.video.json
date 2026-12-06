@@ -1,0 +1,184 @@
+{
+  "_note": "Placeholder script and placeholder colours. Swap in your own topic, words and brand colours.",
+  "duration": 14,
+  "fps": 30,
+  "captionY": {
+    "split": 34.7,
+    "full": 51.5
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "end": 4,
+      "layout": "split",
+      "elements": [
+        {
+          "type": "compare",
+          "at": 0,
+          "y": 110,
+          "left": "Aa",
+          "leftLabel": "THEIR EDIT",
+          "right": "Aa",
+          "rightLabel": "YOUR CLONE",
+          "to": 98,
+          "countSeconds": 2.4
+        }
+      ]
+    },
+    {
+      "start": 4,
+      "end": 7.5,
+      "layout": "full",
+      "elements": [
+        {
+          "type": "pill",
+          "at": 4,
+          "y": 110,
+          "text": "1 reference video"
+        },
+        {
+          "type": "cards",
+          "at": 4.2,
+          "y": 190,
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pick": 1,
+          "pickAt": 1.2
+        },
+        {
+          "type": "terminal",
+          "at": 5.6,
+          "y": 446,
+          "cps": 20,
+          "command": "/style ./reference.mp4",
+          "lines": [
+            {
+              "at": 1.5,
+              "text": "frames sampled"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 7.5,
+      "end": 11.5,
+      "layout": "full",
+      "elements": [
+        {
+          "type": "pill",
+          "at": 7.5,
+          "y": 110,
+          "text": "1 edit at a time"
+        },
+        {
+          "type": "chips",
+          "at": 7.9,
+          "y": 190,
+          "items": [
+            "CUT",
+            "TRANSITION",
+            "GRAPHIC"
+          ],
+          "stagger": 0.7
+        },
+        {
+          "type": "list",
+          "at": 8.2,
+          "y": 270,
+          "items": [
+            "0:03.6 cut",
+            "0:06.8 graphic in",
+            "0:09.3 text swap",
+            "0:12.8 cut"
+          ],
+          "stagger": 0.6
+        }
+      ]
+    },
+    {
+      "start": 11.5,
+      "end": 14,
+      "layout": "split",
+      "elements": [
+        {
+          "type": "tiles",
+          "at": 11.5,
+          "y": 130,
+          "lead": "comment",
+          "word": "STYLE"
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "t": 0.0,
+      "text": "One video"
+    },
+    {
+      "t": 0.7,
+      "text": "is enough"
+    },
+    {
+      "t": 1.4,
+      "text": "to copy"
+    },
+    {
+      "t": 2.0,
+      "text": "an editing style"
+    },
+    {
+      "t": 3.0,
+      "text": "this closely"
+    },
+    {
+      "t": 4.0,
+      "text": "Pick the"
+    },
+    {
+      "t": 4.6,
+      "text": "edit you like"
+    },
+    {
+      "t": 5.6,
+      "text": "and run"
+    },
+    {
+      "t": 6.3,
+      "text": "slash style"
+    },
+    {
+      "t": 7.5,
+      "text": "It maps"
+    },
+    {
+      "t": 8.1,
+      "text": "every cut"
+    },
+    {
+      "t": 8.9,
+      "text": "every transition"
+    },
+    {
+      "t": 9.8,
+      "text": "every graphic"
+    },
+    {
+      "t": 10.7,
+      "text": "into a preset"
+    },
+    {
+      "t": 11.5,
+      "text": "Comment style"
+    },
+    {
+      "t": 12.4,
+      "text": "below"
+    }
+  ]
+}
