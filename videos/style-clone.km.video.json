@@ -1,0 +1,219 @@
+{
+  "_note": "First draft. Graphics only; add voiceover with --audio. Caption times are estimates to retime against the recorded voice.",
+  "duration": 21,
+  "fps": 30,
+  "captionY": {
+    "split": 34.7,
+    "full": 51.5
+  },
+  "scenes": [
+    {
+      "start": 0,
+      "end": 4,
+      "layout": "full",
+      "elements": [
+        {
+          "type": "compare",
+          "at": 0,
+          "y": 150,
+          "left": "Aa",
+          "leftLabel": "របស់គេ",
+          "right": "Aa",
+          "rightLabel": "របស់ខ្ញុំ",
+          "badge": "→"
+        }
+      ]
+    },
+    {
+      "start": 4,
+      "end": 9.5,
+      "layout": "full",
+      "elements": [
+        {
+          "type": "pill",
+          "at": 4,
+          "y": 110,
+          "text": "វីដេអូគំរូ ១"
+        },
+        {
+          "type": "cards",
+          "at": 4.2,
+          "y": 190,
+          "items": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "pick": 1,
+          "pickAt": 0.9
+        },
+        {
+          "type": "chips",
+          "at": 6.6,
+          "y": 456,
+          "items": [
+            "CUT",
+            "CAPTION",
+            "GRAPHIC"
+          ],
+          "stagger": 0.9
+        }
+      ]
+    },
+    {
+      "start": 9.5,
+      "end": 14,
+      "layout": "full",
+      "elements": [
+        {
+          "type": "pill",
+          "at": 9.5,
+          "y": 110,
+          "text": "រក្សាទុកជា preset"
+        },
+        {
+          "type": "list",
+          "at": 10,
+          "y": 190,
+          "items": [
+            "captions.json",
+            "transitions.json",
+            "colors.json",
+            "style.md"
+          ],
+          "stagger": 0.5
+        }
+      ]
+    },
+    {
+      "start": 14,
+      "end": 18,
+      "layout": "full",
+      "elements": [
+        {
+          "type": "terminal",
+          "at": 14,
+          "y": 150,
+          "command": "render script.json",
+          "cps": 16,
+          "lines": [
+            {
+              "at": 1.8,
+              "text": "630 frames"
+            },
+            {
+              "at": 2.6,
+              "text": "video.mp4"
+            }
+          ]
+        },
+        {
+          "type": "grid",
+          "at": 16,
+          "y": 370,
+          "count": 5,
+          "stagger": 0.2
+        }
+      ]
+    },
+    {
+      "start": 18,
+      "end": 21,
+      "layout": "full",
+      "elements": [
+        {
+          "type": "tiles",
+          "at": 18,
+          "y": 170,
+          "lead": "តាមដាន",
+          "word": "PITOU"
+        },
+        {
+          "type": "pill",
+          "at": 18.8,
+          "y": 380,
+          "text": "AI"
+        }
+      ]
+    }
+  ],
+  "captions": [
+    {
+      "t": 0.0,
+      "text": "ខ្ញុំចម្លង"
+    },
+    {
+      "t": 0.8,
+      "text": "ស្ទីលកាត់តវីដេអូ"
+    },
+    {
+      "t": 2.0,
+      "text": "ដោយមិនបើក"
+    },
+    {
+      "t": 2.9,
+      "text": "កម្មវិធីកាត់ត"
+    },
+    {
+      "t": 4.0,
+      "text": "ខ្ញុំឲ្យ Claude Code"
+    },
+    {
+      "t": 5.1,
+      "text": "វីដេអូគំរូមួយ"
+    },
+    {
+      "t": 6.6,
+      "text": "វាកត់គ្រប់ការកាត់"
+    },
+    {
+      "t": 7.5,
+      "text": "គ្រប់អក្សររត់"
+    },
+    {
+      "t": 8.4,
+      "text": "គ្រប់ក្រាហ្វិក"
+    },
+    {
+      "t": 9.5,
+      "text": "រួចរក្សាទុក"
+    },
+    {
+      "t": 10.4,
+      "text": "ស្ទីលទាំងមូល"
+    },
+    {
+      "t": 11.6,
+      "text": "ជា preset មួយ"
+    },
+    {
+      "t": 12.8,
+      "text": "ប្រើម្ដងទៀតបាន"
+    },
+    {
+      "t": 14.0,
+      "text": "ឥឡូវខ្ញុំសរសេរ"
+    },
+    {
+      "t": 15.0,
+      "text": "ស្គ្រីប"
+    },
+    {
+      "t": 16.0,
+      "text": "វាបង្កើត"
+    },
+    {
+      "t": 17.0,
+      "text": "វីដេអូឲ្យ"
+    },
+    {
+      "t": 18.0,
+      "text": "តាមដាន Pitou AI"
+    },
+    {
+      "t": 19.4,
+      "text": "មើលរបៀបធ្វើ"
+    }
+  ]
+}

@@ -1,8 +1,10 @@
 <!doctype html>
 <meta charset="utf-8">
 <style>
+  @font-face { font-family: "Kantumruy Pro"; font-weight: 600; src: url(fonts/kantumruy-pro-khmer-600-normal.woff2); unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D; }
+  @font-face { font-family: "Kantumruy Pro"; font-weight: 700 900; src: url(fonts/kantumruy-pro-khmer-700-normal.woff2); unicode-range: U+1780-17FF, U+19E0-19FF, U+200B-200D; }
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 720px; height: 1280px; overflow: hidden; font-family: Inter, "Noto Sans Khmer", sans-serif; }
+  html, body { width: 720px; height: 1280px; overflow: hidden; font-family: Inter, "Kantumruy Pro", sans-serif; }
   #stage { position: absolute; inset: 0; background: linear-gradient(var(--bgTop), var(--bgBottom)); }
   #grain { position: absolute; inset: 0; opacity: .16; mix-blend-mode: overlay; }
   #gfx { position: absolute; left: 0; right: 0; top: 0; }
@@ -57,10 +59,10 @@ const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', 
 const draw = {
   pill: (e, t) => `<div class="pill" style="${show(t, 0)}">${esc(e.text)}</div>`,
   compare: (e, t) => {
-    const pct = Math.round(e.to * ease((t - 0.6) / (e.countSeconds || 2)));
+    const pct = Math.round((e.to || 0) * ease((t - 0.6) / (e.countSeconds || 2)));
     return `<div class="row" style="${show(t, 0)}">
       <div class="phone"><span>${esc(e.left)}</span><small>${esc(e.leftLabel)}</small></div>
-      <div class="badge">${pct}%</div>
+      <div class="badge">${e.badge ?? pct + "%"}</div>
       <div class="phone" style="background:var(--accent)"><span>${esc(e.right)}</span><small>${esc(e.rightLabel)}</small></div></div>`;
   },
   cards: (e, t) => `<div class="row">${e.items.map((x, i) =>
