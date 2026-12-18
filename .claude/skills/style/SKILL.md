@@ -50,5 +50,15 @@ layout and timed elements, plus caption chunks timed to the voiceover.
 
     node .claude/skills/style/scripts/render.mjs presets/<name> <topic>.video.json out.mp4 [--face camera.mp4]
 
+For a real voice recording (any format, m4a preferred), give the script a `voiceLines` list
+(one entry per spoken line, its caption chunks, and which scene it opens), then:
+
+    python3 .claude/skills/style/scripts/voice_sync.py recording.m4a <topic>.video.json voice.m4a
+    node .claude/skills/style/scripts/render.mjs presets/<name> <topic>.video.json out.mp4 --audio voice.m4a
+
+voice_sync cleans the audio (trim, rumble and hiss removal, -14 LUFS), finds the pause between each
+line, and retimes captions and scenes to it. If it finds too few pauses it says so: ask for a retake
+with clearer pauses rather than guessing.
+
 `--face` puts the user's camera footage and its audio into the bottom slot during split scenes.
 Check the result by tiling a few frames and reading them before handing it over.
