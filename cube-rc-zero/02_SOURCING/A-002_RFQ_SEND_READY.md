@@ -15,6 +15,7 @@ Hello, we are [BUSINESS NAME], an online retailer in Phnom Penh, Cambodia. We pl
 4. Your full company name, registration number and the bank account name for payment.
 5. Shipping options and cost to Phnom Penh, Cambodia for about 25 kg, and what you write on the commercial invoice.
 6. Your policy for defective or missing items.
+7. Your clearance, discontinued and previous-generation stock: please send an itemised list with model, version, colour, quantity available, condition (new sealed / open box) and price per unit. We are interested in a small trial lot of entry and mid-range 3x3 cubes, itemised only, no mixed mystery lots.
 Thank you, [YOUR NAME], [BUSINESS NAME], [WHATSAPP/TELEGRAM], [EMAIL]
 ```
 
