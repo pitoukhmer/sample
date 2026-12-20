@@ -1,0 +1,55 @@
+# MASTER STATE — CUBE–RC ZERO
+
+Updated: 2026-12-20 (session 1). Resume from here after any context reset: read this file, then TASK_BOARD.csv, then DECISION_LOG.md.
+
+## Objective
+A real, cash-safe specialist cube and hobby RC business in Phnom Penh on the founder's existing online store, US$20,000 released through gates.
+
+## Stage
+Validation, day 0. No money spent, no message sent, nothing published, no account touched.
+
+## Plan of record (differs from the playbook; see PLAYBOOK_CHANGELOG.md)
+1. Cubes first. First release cubes and accessories only, about $2,100 product cost (D-009).
+2. RC import on HOLD behind four written items: dealer price, TRC answer, battery freight acceptance, parts list (D-010). RC continues as content, repair intake and community tests.
+3. Construction models: waitlist only (D-011).
+4. Break-even planning number is about 135 orders a month on a cube-led mix, 80 only if 30% of orders are RC vehicles (D-007).
+5. Position on Khmer teaching, service and one clear warranty, not price (D-013).
+6. Export hypothesis: Singapore, then the Philippines, cubes only, not before month 9 (D-012).
+
+## Key assumptions still open
+VAT registration (model switch). Duty rates (7% placeholder in examples). Every supplier price and MOQ. Order mix. All competitor prices (snippets). KHR rate 4,000.
+
+## Blockers
+| Blocker | Unblocks | Card |
+|---|---|---|
+| Existing store not in workspace: no URL, platform or export | Store audit, payments, tracking | H-001 |
+| Web pages unreachable from this session | Primary-source evidence | A-001 or H-002 |
+| No written compliance answers | RC decision, VAT switch, duty | H-003 |
+| No quotations | LANDED_COST, purchase decision | A-002 |
+| No Khmer font | Burned-in Khmer captions | MED-002 |
+
+## Approvals pending
+A-001 to A-006 in APPROVAL_QUEUE.md. None granted.
+
+## Artifacts
+| Area | File | Verified how |
+|---|---|---|
+| Baseline | `Cambodia_Cube_and_RC_Business_Playbook.md`, `assets/` | Read in full |
+| Control | `00_CONTROL_TOWER/` (this file, TASK_BOARD.csv, DECISION_LOG.md, APPROVAL_QUEUE.md, HUMAN_ACTION_CARDS.md, KPI_DICTIONARY.md, CAPABILITY_AUDIT.md), `PLAYBOOK_CHANGELOG.md` | Task board parsed: 47 rows |
+| Research | `01_RESEARCH/CAMBODIA_MARKET_MAP.md`, `COMPETITOR_DATABASE.csv` (101), `PRICE_SNAPSHOTS.csv` (52), `COMPLIANCE_RECORDS.csv` (34), `RESEARCH_GAPS.csv` (27), `CUSTOMER_VOICE.md` (+ empty log), `RESEARCH_REQUIRED.md`, `raw/` | Row counts by script; evidence snippet-level, 0 HIGH |
+| Sourcing | `02_SOURCING/SUPPLIER_CANDIDATES.csv` (26), `SUPPLIER_RESEARCH_FINDINGS.md`, `SOURCING_DECISIONS.md`, `RFQ_AND_NEGOTIATION_PACK.md` | All UNVERIFIED; drafts unsent |
+| Finance | `03_FINANCE/CUBE_RC_ZERO_Finance_Model.xlsx`, `build_model.py`, `verify_model.py`, `MODEL_VERIFICATION.md` | 57/57 checks |
+| Commerce | `04_COMMERCE/STORE_AUDIT.md`, `CUBE_RC_ZERO_Master_Workbook.xlsx` (13 tabs) | Tabs listed by script; audit blocked |
+| Operations | `05_OPERATIONS/SOP_PACK.md` (14 SOPs), `PARTNER_PACK.md`, `INCIDENT_LOG.csv` | Drafts; not field-tested |
+| Content | `06_CONTENT/CONTENT_STRATEGY_12M.md`, `CONTENT_CALENDAR_90D.csv` (90), `FIRST_30_DAYS_ASSETS.md` | 90 unique IDs; Khmer not yet read by a native speaker |
+| Media | `07_MEDIA/MEDIA_WORKFLOW.md` | ffmpeg present; no video edited |
+| Export | `08_EXPORT/SEA_EXPANSION_ANALYSIS.md`, `SEA_records.csv` (48) | Snippet-level; delivery cost unscored |
+| Handoff | `09_HANDOFF/CADENCE_AND_STOP_RULES.md` | n/a |
+
+## Next AI actions (in order, as inputs arrive)
+1. On H-001: store audit, set VAT switch, rerun model.
+2. On H-002: log quoted prices, update market map, re-rank calendar.
+3. On H-003 replies: cost radio approval and duty in LANDED_COST; RC go, hold or drop.
+4. On A-002 replies: fill RFQ and SUPPLIERS tabs, score suppliers, draft sample order.
+5. On first raw video: edit, QC, export.
+6. Without inputs: nothing further is honestly completable; the remaining open tasks all need a real-world fact.

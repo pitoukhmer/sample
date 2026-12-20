@@ -1,0 +1,48 @@
+Task_ID,Workstream,Description,Owner,Dependency,Priority,Effort,Status,Artifact,Verification,Approval_Needed,Due_Date
+CT-001,Control,Inspect workspace and read full playbook,AI,,P0,S,DONE,Cambodia_Cube_and_RC_Business_Playbook.md,962 lines read; outline in MASTER_STATE,No,2026-12-20
+CT-002,Control,Build control tower and task board,AI,CT-001,P0,M,DONE,00_CONTROL_TOWER/,Files exist; listed in MASTER_STATE,No,2026-12-20
+CT-003,Control,Capability audit,AI,CT-001,P0,S,DONE,00_CONTROL_TOWER/CAPABILITY_AUDIT.md,Each line tested in session,No,2026-12-20
+RES-001,Research,Cube market Cambodia,AI,CT-002,P0,M,DONE (snippet evidence),01_RESEARCH/raw/A1_*,67 records; 0 HIGH,No,2026-12-20
+RES-002,Research,RC market Cambodia,AI,CT-002,P0,M,DONE (snippet evidence),01_RESEARCH/raw/A2_*,55 records; 0 HIGH,No,2026-12-20
+RES-003,Research,Compliance logistics payments,AI,CT-002,P0,M,DONE (snippet evidence),01_RESEARCH/raw/A3_*,40 records; 0 HIGH,No,2026-12-20
+RES-004,Research,SEA expansion comparison,AI,CT-002,P1,M,DONE (snippet evidence),08_EXPORT/SEA_EXPANSION_ANALYSIS.md,48 records; delivery cost unscored,No,2026-12-20
+RES-005,Research,Supplier candidates,AI,CT-002,P0,M,DONE (snippet evidence),02_SOURCING/SUPPLIER_CANDIDATES.csv,26 candidates all UNVERIFIED,No,2026-12-20
+RES-006,Research,Market map and consolidated databases,AI,RES-001;RES-002;RES-003,P0,S,DONE,01_RESEARCH/CAMBODIA_MARKET_MAP.md,CSV row counts checked,No,2026-12-20
+RES-007,Research,Customer voice log (real comments),HUMAN,H-002,P0,S daily,OPEN,01_RESEARCH/CUSTOMER_VOICE_LOG.csv,50 verbatim rows,No,2027-01-10
+RES-008,Research,Re-run research with page access (allow hosts) to raise evidence to HIGH,SHARED,A-001,P1,M,BLOCKED,01_RESEARCH/RESEARCH_REQUIRED.md,Primary pages opened and dated,Yes A-001,2027-01-05
+RES-009,Research,Mystery-shop three competitors and confirm founder leads,HUMAN,,P0,S,OPEN (H-002),01_RESEARCH/PRICE_SNAPSHOTS.csv,Screenshots of written answers,No,2026-12-27
+FIN-001,Finance,Formula-driven finance and inventory model,AI,CT-001,P0,M,DONE,03_FINANCE/CUBE_RC_ZERO_Finance_Model.xlsx,verify_model.py 57/57,No,2026-12-20
+FIN-002,Finance,Independent verification and baseline corrections,AI,FIN-001,P0,S,DONE,03_FINANCE/MODEL_VERIFICATION.md,LibreOffice recalculation vs plain Python,No,2026-12-20
+FIN-003,Finance,Confirm VAT status and import VAT treatment,HUMAN,H-003,P0,S,OPEN,ASSUMPTIONS!B6,Accountant written answer,Yes A-003,2027-01-05
+FIN-004,Finance,Replace assumptions with written quotations in LANDED_COST,SHARED,SRC-004;OPS-004,P0,M,BLOCKED,LANDED_COST sheet,Quote_Status = QUOTED with file link,No,2027-01-20
+FIN-005,Finance,First purchase decision memo (buy / no-buy per SKU),AI,FIN-004;FIN-003,P0,S,BLOCKED,03_FINANCE/,Model decision column + founder approval,Yes,2027-01-25
+SRC-001,Sourcing,Supplier candidate comparison,AI,RES-005,P0,S,DONE,02_SOURCING/SOURCING_DECISIONS.md,Links to candidate rows,No,2026-12-20
+SRC-002,Sourcing,RFQ follow-up negotiation sample PO inspection scripts EN/ZH,AI,CT-001,P0,M,DONE,02_SOURCING/RFQ_AND_NEGOTIATION_PACK.md,Drafts only; none sent,No,2026-12-20
+SRC-003,Sourcing,Send first RFQs (Cubezz + ZiiCube + GAN wholesale + FMS dealer),HUMAN,A-002,P0,S,WAITING APPROVAL,RFQ tab,Sent screenshots,Yes A-002,2026-12-29
+SRC-004,Sourcing,Collect replies and fill RFQ and SUPPLIERS tabs,SHARED,SRC-003,P0,M,BLOCKED,Master workbook,Reply files in evidence folder,No,2027-01-12
+SRC-005,Sourcing,GSXT registry check and entity/bank match,SHARED,SRC-004,P0,S,BLOCKED,SUPPLIERS tab,Dated screenshots,No,2027-01-15
+SRC-006,Sourcing,Paid samples order,HUMAN,SRC-005,P0,S,BLOCKED,04_Samples,Receipt + tracking,Yes (spend),2027-01-18
+SRC-007,Sourcing,Sample tests and scorecards,SHARED,SRC-006,P0,M,BLOCKED,Scorecard,Test videos,No,2027-02-05
+COM-001,Commerce,Existing store audit,AI,H-001,P0,M,BLOCKED on input,04_COMMERCE/STORE_AUDIT.md,Checklist run with screenshots,No,2026-12-30
+COM-002,Commerce,Master workbook (13 tabs),AI,CT-001,P0,S,DONE,04_COMMERCE/CUBE_RC_ZERO_Master_Workbook.xlsx,Tabs and headers listed by script,No,2026-12-20
+COM-003,Commerce,Store improvements or justified build,AI,COM-001,P1,L,BLOCKED,,Sandbox tests,Yes A-005,2027-01-20
+COM-004,Commerce,Payment provider onboarding and sandbox test,SHARED,COM-001;OPS-004,P1,M,BLOCKED,,Test payment + refund,Yes,2027-01-25
+COM-005,Commerce,Confirm e-commerce permit/licence status,HUMAN,H-001;H-003,P0,S,OPEN,,Permit copy or accountant answer,No,2027-01-05
+OPS-001,Operations,SOP pack (14 SOPs),AI,CT-001,P0,M,DONE,05_OPERATIONS/SOP_PACK.md,Covers every SOP named in brief,No,2026-12-20
+OPS-002,Operations,Partner comparison tables and outreach scripts,AI,RES-003,P0,M,DONE,05_OPERATIONS/PARTNER_PACK.md,Drafts only; none sent,No,2026-12-20
+OPS-003,Operations,Send accountant broker and TRC questions,HUMAN,A-003,P0,S,WAITING APPROVAL (H-003),,Sent screenshots + replies,Yes A-003,2026-12-27
+OPS-004,Operations,Courier forwarder payment quotes,HUMAN,A-003,P1,M,OPEN,Partner tables,Written replies,Yes A-003,2027-01-08
+OPS-005,Operations,Domestic test parcel (cube; no battery),HUMAN,OPS-004,P1,S,BLOCKED,ORDERS,Tracking + delivery proof; cap $10,Yes (spend),2027-01-12
+OPS-009,Operations,Battery box and site safety procedure,HUMAN,RC gate,P2,S,BLOCKED,SOP-12,Photo + procedure,Yes (spend),before first RC unit
+CON-001,Content,12-month strategy,AI,CT-001,P1,S,DONE,06_CONTENT/CONTENT_STRATEGY_12M.md,,No,2026-12-20
+CON-002,Content,90-day calendar and first 30 days assets,AI,CT-001,P0,M,DONE,06_CONTENT/CONTENT_CALENDAR_90D.csv,90 unique IDs; 30 briefs,No,2026-12-20
+CON-003,Content,Native Khmer read-through of hooks and scripts,HUMAN,CON-002,P0,S,OPEN,FIRST_30_DAYS_ASSETS.md,Marked-up file,No,2027-01-02
+CON-004,Content,Film and publish first three videos (C1 C2 C3),HUMAN,CON-003;A-004,P0,M,WAITING APPROVAL,CONTENT tab,Posted URLs,Yes A-004,2027-01-06
+CON-005,Content,Re-rank calendar from 50 logged questions,AI,RES-007,P1,S,BLOCKED,Calendar,Topic ranking table,No,2027-01-12
+MED-001,Media,Media workflow and capability record,AI,CT-003,P1,S,DONE,07_MEDIA/MEDIA_WORKFLOW.md,ffmpeg present; Khmer font missing,No,2026-12-20
+MED-002,Media,Upload a Khmer font file,HUMAN,,P1,S,OPEN,07_MEDIA/fonts/,Test frame rendered,No,2027-01-02
+MED-003,Media,Edit first uploaded raw video,AI,MED-002;CON-004,P1,M,BLOCKED,07_MEDIA/exports/,QC report,No,on upload
+EXP-001,Export,SEA sequence decision (provisional),AI,RES-004,P2,S,DONE,DECISION_LOG D-012,Scorecard in analysis,No,2026-12-20
+EXP-002,Export,Two carrier quotes Cambodia to Singapore and Philippines,HUMAN,G-12M,P3,S,BLOCKED,EXPORT_TESTS,Written quotes,Yes,month 9
+HND-001,Handoff,Cadence gates and stop rules,AI,CT-001,P0,S,DONE,09_HANDOFF/CADENCE_AND_STOP_RULES.md,,No,2026-12-20
+HND-002,Handoff,Day-30 gate review,SHARED,FIN-003;SRC-005;COM-001,P1,S,BLOCKED,MASTER_STATE,Gate table filled,No,2027-01-20
