@@ -13,12 +13,12 @@ RES-008,Research,Re-run research with page access (allow hosts) to raise evidenc
 RES-009,Research,Mystery-shop three competitors and confirm founder leads,HUMAN,,P0,S,OPEN (H-002),01_RESEARCH/PRICE_SNAPSHOTS.csv,Screenshots of written answers,No,2026-12-27
 FIN-001,Finance,Formula-driven finance and inventory model,AI,CT-001,P0,M,DONE,03_FINANCE/CUBE_RC_ZERO_Finance_Model.xlsx,verify_model.py 57/57,No,2026-12-20
 FIN-002,Finance,Independent verification and baseline corrections,AI,FIN-001,P0,S,DONE,03_FINANCE/MODEL_VERIFICATION.md,LibreOffice recalculation vs plain Python,No,2026-12-20
-FIN-003,Finance,Confirm VAT status and import VAT treatment,HUMAN,H-003,P0,S,OPEN,ASSUMPTIONS!B6,Accountant written answer,Yes A-003,2027-01-05
+FIN-003,Finance,Confirm VAT status and import VAT treatment,HUMAN,,P2,S,FOUNDER-OWNED (D-017); tell AI the answer to set the model switch,ASSUMPTIONS!B6,Accountant written answer,Yes A-003,2027-01-05
 FIN-004,Finance,Replace assumptions with written quotations in LANDED_COST,SHARED,SRC-004;OPS-004,P0,M,BLOCKED,LANDED_COST sheet,Quote_Status = QUOTED with file link,No,2027-01-20
 FIN-005,Finance,First purchase decision memo (buy / no-buy per SKU),AI,FIN-004;FIN-003,P0,S,BLOCKED,03_FINANCE/,Model decision column + founder approval,Yes,2027-01-25
 SRC-001,Sourcing,Supplier candidate comparison,AI,RES-005,P0,S,DONE,02_SOURCING/SOURCING_DECISIONS.md,Links to candidate rows,No,2026-12-20
 SRC-002,Sourcing,RFQ follow-up negotiation sample PO inspection scripts EN/ZH,AI,CT-001,P0,M,DONE,02_SOURCING/RFQ_AND_NEGOTIATION_PACK.md,Drafts only; none sent,No,2026-12-20
-SRC-003,Sourcing,Send first RFQs (Cubezz + ZiiCube + GAN wholesale + FMS dealer),HUMAN,A-002,P0,S,WAITING APPROVAL,RFQ tab,Sent screenshots,Yes A-002,2026-12-29
+SRC-003,Sourcing,Send first RFQs (Cubezz + ZiiCube + GAN + FMS + Huina),HUMAN,A-002,P0,S,WAITING APPROVAL (H-004),02_SOURCING/A-002_RFQ_SEND_READY.md,Sent screenshots,Yes A-002,2026-12-29
 SRC-004,Sourcing,Collect replies and fill RFQ and SUPPLIERS tabs,SHARED,SRC-003,P0,M,BLOCKED,Master workbook,Reply files in evidence folder,No,2027-01-12
 SRC-005,Sourcing,GSXT registry check and entity/bank match,SHARED,SRC-004,P0,S,BLOCKED,SUPPLIERS tab,Dated screenshots,No,2027-01-15
 SRC-006,Sourcing,Paid samples order,HUMAN,SRC-005,P0,S,BLOCKED,04_Samples,Receipt + tracking,Yes (spend),2027-01-18
@@ -27,10 +27,10 @@ COM-001,Commerce,Existing store audit,AI,H-001,P0,M,BLOCKED on input,04_COMMERCE
 COM-002,Commerce,Master workbook (13 tabs),AI,CT-001,P0,S,DONE,04_COMMERCE/CUBE_RC_ZERO_Master_Workbook.xlsx,Tabs and headers listed by script,No,2026-12-20
 COM-003,Commerce,Store improvements or justified build,AI,COM-001,P1,L,BLOCKED,,Sandbox tests,Yes A-005,2027-01-20
 COM-004,Commerce,Payment provider onboarding and sandbox test,SHARED,COM-001;OPS-004,P1,M,BLOCKED,,Test payment + refund,Yes,2027-01-25
-COM-005,Commerce,Confirm e-commerce permit/licence status,HUMAN,H-001;H-003,P0,S,OPEN,,Permit copy or accountant answer,No,2027-01-05
+COM-005,Commerce,Confirm e-commerce permit/licence status,HUMAN,,P2,S,FOUNDER-OWNED (D-017),,Permit copy or accountant answer,No,2027-01-05
 OPS-001,Operations,SOP pack (14 SOPs),AI,CT-001,P0,M,DONE,05_OPERATIONS/SOP_PACK.md,Covers every SOP named in brief,No,2026-12-20
 OPS-002,Operations,Partner comparison tables and outreach scripts,AI,RES-003,P0,M,DONE,05_OPERATIONS/PARTNER_PACK.md,Drafts only; none sent,No,2026-12-20
-OPS-003,Operations,Send accountant broker and TRC questions,HUMAN,A-003,P0,S,APPROVED 2026-12-20; founder to send,05_OPERATIONS/A-003_SEND_READY.md,Sent screenshots + replies,Granted A-003,2026-12-27
+OPS-003,Operations,Send accountant broker and TRC questions,HUMAN,A-003,P0,S,CLOSED: founder handles directly (D-017),05_OPERATIONS/A-003_SEND_READY.md,Sent screenshots + replies,Granted A-003,2026-12-27
 OPS-004,Operations,Courier forwarder payment quotes,HUMAN,A-003,P1,M,APPROVED 2026-12-20; founder to send,05_OPERATIONS/A-003_SEND_READY.md,Written replies,Granted A-003,2027-01-08
 OPS-005,Operations,Domestic test parcel (cube; no battery),HUMAN,OPS-004,P1,S,BLOCKED,ORDERS,Tracking + delivery proof; cap $10,Yes (spend),2027-01-12
 OPS-009,Operations,Battery box and site safety procedure,HUMAN,RC gate,P2,S,BLOCKED,SOP-12,Photo + procedure,Yes (spend),before first RC unit

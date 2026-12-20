@@ -1,5 +1,7 @@
 # A-003 send-ready messages
 
+> CLOSED 2026-12-20 by founder decision D-017: the founder handles import compliance, customs and tax directly. Messages 1 to 3 are kept for reference only. Messages 4 to 6 (courier, forwarder, payment provider) are still useful whenever you want rates.
+
 Approved by founder 2026-12-20 ("A-003 approved"). Scope: the accountant, customs broker, TRC, courier, forwarder and payment-provider questions. The founder sends them; I have not sent anything and have no recipient addresses. Only fields in [brackets] still need you: your business name, legal form, store platform and contact. Model details are pre-filled from supplier research snippets and are UNVERIFIED, so each message says "planned" and asks, rather than states.
 
 Send order: 1, 2, 3 today (they gate the RC decision and the VAT switch). 4 to 6 this week.

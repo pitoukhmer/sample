@@ -10,7 +10,7 @@ Validation, day 0. No money spent, no message sent, nothing published, no accoun
 
 ## Plan of record (differs from the playbook; see PLAYBOOK_CHANGELOG.md)
 1. Cubes first. First release cubes and accessories only, about $2,100 product cost (D-009).
-2. RC import on HOLD behind four written items: dealer price, TRC answer, battery freight acceptance, parts list (D-010). RC continues as content, repair intake and community tests.
+2. RC import on HOLD behind three written items: dealer price, parts list, battery freight route (D-010 as amended by D-017). Radio approval, customs and tax are handled by the founder directly and are out of the AI workstream. RC continues as content, repair intake and community tests.
 3. Construction models: waitlist only (D-011).
 4. Break-even planning number is about 135 orders a month on a cube-led mix, 80 only if 30% of orders are RC vehicles (D-007).
 5. Position on Khmer teaching, service and one clear warranty, not price (D-013).
@@ -24,7 +24,7 @@ VAT registration (model switch). Duty rates (7% placeholder in examples). Every 
 |---|---|---|
 | Existing store not in workspace: no URL, platform or export | Store audit, payments, tracking | H-001 |
 | Web pages unreachable from this session | Primary-source evidence | A-001 or H-002 |
-| No written compliance answers | RC decision, VAT switch, duty | H-003 |
+| No quotations | Prices, margins, buy list, RC go or no-go | H-004 |
 | No quotations | LANDED_COST, purchase decision | A-002 |
 | No Khmer font | Burned-in Khmer captions | MED-002 |
 
@@ -49,7 +49,7 @@ A-003 granted 2026-12-20; messages are send-ready in `05_OPERATIONS/A-003_SEND_R
 ## Next AI actions (in order, as inputs arrive)
 1. On H-001: store audit, set VAT switch, rerun model.
 2. On H-002: log quoted prices, update market map, re-rank calendar.
-3. On H-003 replies: cost radio approval and duty in LANDED_COST; RC go, hold or drop.
+3. Founder tells me duty rate and VAT status when known; until then the model keeps the 7% placeholder and VAT-registered default.
 4. On A-002 replies: fill RFQ and SUPPLIERS tabs, score suppliers, draft sample order.
 5. On first raw video: edit, QC, export.
 6. Without inputs: nothing further is honestly completable; the remaining open tasks all need a real-world fact.

@@ -28,16 +28,18 @@ Full list of human tasks is in TASK_BOARD.csv. Only three are shown at a time.
 - What I do next: log replies as QUOTED rows in PRICE_SNAPSHOTS, update the market map and decision D-010 and D-013, re-rank the content calendar.
 - Fallback: if a seller does not reply in 48 hours, record "no reply" and the time; that is itself a service benchmark.
 
-## H-003 Send the compliance questions (A-003 approved 2026-12-20)
-- Use `05_OPERATIONS/A-003_SEND_READY.md`: only your business name, legal form, platform and contact remain to fill. Log each send in the table at the bottom of that file.
-- Outcome: written answers on VAT and permits, duty and classification, and radio approval. Why now: these three answers decide whether RC is importable at all and whether break-even is 80, 102 or 135 orders. Depends on: nothing. Time: 30 minutes to send. Cost cap: $0 to ask; ask each adviser their fee before any paid work.
+## H-004 Approve and send the supplier RFQs
+- Outcome: the first real quotations, so prices and margins stop being assumptions. Why now: with compliance handled by you (D-017), supplier prices are the main thing between today and a buy decision. Depends on: nothing. Time: 30 to 40 minutes. Cost cap: $0.
 - Steps:
-  1. Open `05_OPERATIONS/PARTNER_PACK.md`. Fill the bracketed fields in three scripts: Accountant, Customs broker, Telecommunication Regulator of Cambodia.
-  2. Reply "A-003 approved" to me, or edit the text first.
-  3. Send the accountant script to your accountant. Send the broker script to two licensed customs brokers. Send the TRC script through the regulator's public contact or a qualified agent.
-- Safety: this discloses what you plan to import. Do not state values or suppliers.
-- Proof to return: screenshots of each sent message and, later, each written reply.
-- What I do next: set the VAT switch and duty rates in the model, cost the radio approval per model in LANDED_COST, and issue a go, hold or drop decision for RC with numbers.
-- Fallback: if TRC does not answer in 10 working days, ask a testing agent (the 2026 notices name Qualified Agents) for a written scope opinion and fee quote. If no accountant yet, I will draft a short brief for hiring one.
+  1. Open `02_SOURCING/A-002_RFQ_SEND_READY.md`. Fill your business name and contact in each message.
+  2. Check each email address on the supplier's own website (mine came from search snippets).
+  3. Reply "A-002 approved" to me, or edit first.
+  4. Send the five messages from your business email. Fill the send log at the bottom of the file.
+- Safety: do not pay anything, including "membership" or "VIP" fees, before I have scored the reply. Never pay a personal account.
+- Proof to return: forwarded replies, price lists or screenshots.
+- What I do next: enter every line in the landed-cost sheet, compare against local prices, score each supplier, and give you a buy list with quantities for the first cube order and a go or no-go on RC with numbers.
+- Fallback: no reply in 3 days, send follow-up 1 from the pack; none by day 7, follow-up 2, then I switch to the backup supplier.
 
-Next in line after these three: A-002 (send RFQs), CON-003 (Khmer read-through), MED-002 (upload a Khmer font).
+Note: the compliance questions (old card H-003) are closed. You are handling import, customs and tax yourself (D-017).
+
+Next in line: CON-003 (Khmer read-through of the 30 video briefs), MED-002 (upload a Khmer font), CON-004 (film C1, C2, C3).

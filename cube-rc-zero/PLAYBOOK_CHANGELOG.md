@@ -19,3 +19,4 @@ Baseline: `Cambodia_Cube_and_RC_Business_Playbook.md`, planning date 20 December
 | 13 | 13 | RC days 15 to 27 assume Platform A in hand | Rewritten to need no new stock, with cube fallbacks | RC on hold | D-010 |
 | 14 | 7 | RFQ only | Added follow-ups, clarification, negotiation branches, sample order, inspection brief, claim, late delivery, brand-authority check | Brief phase 3 | SRC-002 |
 | 15 | 15 | Day-1 action: send RFQs to four suppliers | Day-1 actions are store facts, compliance questions and a logged-in market check; RFQs follow on approval | RC answers gate the RC RFQ value | Cards H-001 to H-003 |
+| 16 | 8 | Radio, customs and tax answers required in writing before purchase | Founder handles these directly; removed from the AI workstream and from the RC gate | Founder decision | D-017 |

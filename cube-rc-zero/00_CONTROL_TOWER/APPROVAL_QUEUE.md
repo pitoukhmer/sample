@@ -1,6 +1,6 @@
 # Approval queue
 
-Each needs a yes from the founder. Granted so far: **A-003, 2026-12-20** (founder sends; send-ready text in `05_OPERATIONS/A-003_SEND_READY.md`). All others pending.
+Each needs a yes from the founder. Granted so far: **A-003, 2026-12-20** (founder sends; send-ready text in `05_OPERATIONS/A-003_SEND_READY.md`). A-003 then closed by founder decision D-017 (founder handles compliance directly). A-002 is next: send-ready text in `02_SOURCING/A-002_RFQ_SEND_READY.md`. All others pending.
 
 | ID | Action | Recipient | Cost | Risk | Rollback | Consequence of no |
 |---|---|---|---|---|---|---|
