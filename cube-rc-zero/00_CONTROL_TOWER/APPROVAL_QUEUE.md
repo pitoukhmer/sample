@@ -1,6 +1,6 @@
 # Approval queue
 
-Nothing below has been done. Each needs a yes from the founder.
+Each needs a yes from the founder. Granted so far: **A-003, 2026-12-20** (founder sends; send-ready text in `05_OPERATIONS/A-003_SEND_READY.md`). All others pending.
 
 | ID | Action | Recipient | Cost | Risk | Rollback | Consequence of no |
 |---|---|---|---|---|---|---|

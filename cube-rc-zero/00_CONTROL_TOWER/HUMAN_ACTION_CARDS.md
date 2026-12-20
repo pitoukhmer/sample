@@ -28,7 +28,8 @@ Full list of human tasks is in TASK_BOARD.csv. Only three are shown at a time.
 - What I do next: log replies as QUOTED rows in PRICE_SNAPSHOTS, update the market map and decision D-010 and D-013, re-rank the content calendar.
 - Fallback: if a seller does not reply in 48 hours, record "no reply" and the time; that is itself a service benchmark.
 
-## H-003 Approve and send the three compliance questions
+## H-003 Send the compliance questions (A-003 approved 2026-12-20)
+- Use `05_OPERATIONS/A-003_SEND_READY.md`: only your business name, legal form, platform and contact remain to fill. Log each send in the table at the bottom of that file.
 - Outcome: written answers on VAT and permits, duty and classification, and radio approval. Why now: these three answers decide whether RC is importable at all and whether break-even is 80, 102 or 135 orders. Depends on: nothing. Time: 30 minutes to send. Cost cap: $0 to ask; ask each adviser their fee before any paid work.
 - Steps:
   1. Open `05_OPERATIONS/PARTNER_PACK.md`. Fill the bracketed fields in three scripts: Accountant, Customs broker, Telecommunication Regulator of Cambodia.

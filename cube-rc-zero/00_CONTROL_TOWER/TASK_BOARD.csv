@@ -30,8 +30,8 @@ COM-004,Commerce,Payment provider onboarding and sandbox test,SHARED,COM-001;OPS
 COM-005,Commerce,Confirm e-commerce permit/licence status,HUMAN,H-001;H-003,P0,S,OPEN,,Permit copy or accountant answer,No,2027-01-05
 OPS-001,Operations,SOP pack (14 SOPs),AI,CT-001,P0,M,DONE,05_OPERATIONS/SOP_PACK.md,Covers every SOP named in brief,No,2026-12-20
 OPS-002,Operations,Partner comparison tables and outreach scripts,AI,RES-003,P0,M,DONE,05_OPERATIONS/PARTNER_PACK.md,Drafts only; none sent,No,2026-12-20
-OPS-003,Operations,Send accountant broker and TRC questions,HUMAN,A-003,P0,S,WAITING APPROVAL (H-003),,Sent screenshots + replies,Yes A-003,2026-12-27
-OPS-004,Operations,Courier forwarder payment quotes,HUMAN,A-003,P1,M,OPEN,Partner tables,Written replies,Yes A-003,2027-01-08
+OPS-003,Operations,Send accountant broker and TRC questions,HUMAN,A-003,P0,S,APPROVED 2026-12-20; founder to send,05_OPERATIONS/A-003_SEND_READY.md,Sent screenshots + replies,Granted A-003,2026-12-27
+OPS-004,Operations,Courier forwarder payment quotes,HUMAN,A-003,P1,M,APPROVED 2026-12-20; founder to send,05_OPERATIONS/A-003_SEND_READY.md,Written replies,Granted A-003,2027-01-08
 OPS-005,Operations,Domestic test parcel (cube; no battery),HUMAN,OPS-004,P1,S,BLOCKED,ORDERS,Tracking + delivery proof; cap $10,Yes (spend),2027-01-12
 OPS-009,Operations,Battery box and site safety procedure,HUMAN,RC gate,P2,S,BLOCKED,SOP-12,Photo + procedure,Yes (spend),before first RC unit
 CON-001,Content,12-month strategy,AI,CT-001,P1,S,DONE,06_CONTENT/CONTENT_STRATEGY_12M.md,,No,2026-12-20

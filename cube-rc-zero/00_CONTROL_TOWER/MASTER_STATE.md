@@ -29,7 +29,7 @@ VAT registration (model switch). Duty rates (7% placeholder in examples). Every 
 | No Khmer font | Burned-in Khmer captions | MED-002 |
 
 ## Approvals pending
-A-001 to A-006 in APPROVAL_QUEUE.md. None granted.
+A-003 granted 2026-12-20; messages are send-ready in `05_OPERATIONS/A-003_SEND_READY.md` and not yet sent. A-001, A-002, A-004, A-005, A-006 pending.
 
 ## Artifacts
 | Area | File | Verified how |
