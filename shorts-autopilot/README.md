@@ -36,9 +36,11 @@ You can also skip the API and ask Claude Code in chat to "write a script.json fo
 
 `pipeline/write_script.py` sends the topic brief to Claude (`claude-opus-5-5`, structured output) with the format rules: hook with a number, the GitHub reveal, the "what's the catch" beat, three steps, a twist, and a comment CTA. The output follows `pipeline/schema.py`. Claude has to list anything unverified under `claims_to_verify` and is told never to make earnings claims or name clients.
 
-`pipeline/tts.py` voices each line. It uses Pitou AI Voice when `PITOU_TTS_KEY` is set, otherwise edge-tts, and falls back to espeak-ng if neither connects. Pitou AI Voice returns no word timings, so the caption highlight is estimated from word length.
+`pipeline/tts.py` voices each line. It uses Pitou AI Voice when `PITOU_TTS_KEY` is set, otherwise edge-tts, and falls back to espeak-ng if neither connects. Finished lines are cached in `_work/`, so a re-render does not call the voice service again.
 
-`pipeline/make_video.py` draws each scene (`pipeline/scene.html`: hook title, card, speaker tag, mascot) in headless Chromium. The mouth flaps while a line is spoken, karaoke captions are burned in with ffmpeg, and it writes `video.mp4`, `caption.txt` and `REVIEW.md`.
+`pipeline/align.py` does the lip-sync. The mouth shape for every video frame (closed, half, open) comes from how loud the voice is at that instant, and the caption highlight uses Whisper word timestamps taken from the finished audio.
+
+`pipeline/make_video.py` draws each scene (`pipeline/scene.html`: hook title, card, speaker tag, mascot) in headless Chromium. The mouth follows the voice, karaoke captions are burned in with ffmpeg, and it writes `video.mp4`, `caption.txt` and `REVIEW.md`.
 
 The mascot is called PITOU. Change it with the `HOST_NAME` variable in the workflow. Don't call it "Claude" on your channel unless you are fine with it looking like an official Anthropic character.
 

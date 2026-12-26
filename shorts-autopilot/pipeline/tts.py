@@ -85,7 +85,18 @@ async def _edge(text: str, voice: str, mp3: Path):
 def synth(text: str, speaker: str, lang: str, out_base: Path, engine: str = "auto"):
     """Write out_base.wav and return (wav_path, duration_s, words)."""
     wav = out_base.with_suffix(".wav")
-    words = None
+    meta = out_base.with_suffix(".json")
+    voice = PITOU_VOICES[speaker] if os.environ.get("PITOU_TTS_KEY") or engine == "pitou" else speaker
+    key = f"{engine}|{lang}|{voice}|{text}"
+    if meta.exists() and wav.exists():  # same line, same voice: reuse the audio, redo the timing
+        cached = json.loads(meta.read_text())
+        if cached.get("key") == key:
+            words = cached["words"]
+            if lang != "km" and not cached.get("edge"):
+                from align import align_words
+                words = align_words(text, wav)
+            return wav, cached["dur"], words
+    words, from_edge = None, False
     if engine == "pitou" or (engine == "auto" and os.environ.get("PITOU_TTS_KEY")):
         try:
             _pitou(text, speaker, out_base.with_suffix(".raw.wav"), wav)
@@ -98,6 +109,7 @@ def synth(text: str, speaker: str, lang: str, out_base: Path, engine: str = "aut
         try:
             mp3 = out_base.with_suffix(".mp3")
             words = asyncio.run(_edge(text, VOICES[lang][speaker], mp3))
+            from_edge = bool(words)
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-ar", "44100", "-ac", "1", str(wav)], check=True)
         except Exception as e:  # network blocked, voice missing, etc.
             if engine == "edge":
@@ -113,8 +125,10 @@ def synth(text: str, speaker: str, lang: str, out_base: Path, engine: str = "aut
     dur = _duration(wav)
     if lang == "km":  # Khmer has no spaces; captions use the English subtitle instead
         words = []
-    elif not words:  # espeak gives no timings: estimate them from word length
-        words = _even_words(text, dur)
+    elif not words:  # engine gave no word timings: take them from the audio
+        from align import align_words
+        words = align_words(text, wav)
+    meta.write_text(json.dumps({"key": key, "dur": dur, "words": words, "edge": from_edge}, ensure_ascii=False))
     return wav, dur, words
 
 

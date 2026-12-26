@@ -22,7 +22,6 @@ from tts import synth  # noqa: E402
 HERE = Path(__file__).parent
 HOST_NAME = os.environ.get("HOST_NAME", "PITOU")
 GAP = 0.18          # silence after each line (s)
-FLAP = 0.13         # mouth open/close interval while talking (s)
 FPS = 30
 
 
@@ -31,7 +30,7 @@ def run(cmd):
 
 
 def render_frames(script: VideoScript, work: Path):
-    """Two PNGs per scene (mouth closed / open) via headless Chromium."""
+    """Three PNGs per scene (mouth closed / half / open) via headless Chromium."""
     from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
@@ -41,7 +40,7 @@ def render_frames(script: VideoScript, work: Path):
         page.goto((HERE / "scene.html").as_uri())
         page.wait_for_timeout(800)
         for i, sc in enumerate(script.scenes):
-            for mouth in (0, 1):
+            for mouth in (0, 1, 2):
                 data = {**sc.model_dump(), "hook_title": script.hook_title,
                         "hook_highlight": script.hook_highlight, "host_name": HOST_NAME, "mouth": mouth}
                 page.evaluate("s => setScene(s)", data)
@@ -97,16 +96,18 @@ def build_ass(timeline) -> str:
     return "\n".join(lines) + "\n"
 
 
-def mouth_sequence(i, dur, words, work: Path):
-    """Concat-demuxer entries that flap the mouth while words are being spoken."""
-    spans = [(w["start"], w["end"]) for w in words] or [(0.05, dur - 0.1)]
-    entries, t, open_ = [], 0.0, 0
-    while t < dur + GAP - 1e-6:
-        step = min(FLAP, dur + GAP - t)
-        talking = any(a <= t < b + 0.05 for a, b in spans)
-        open_ = (1 - open_) if talking else 0
-        entries.append((work / f"s{i:02d}_{open_}.png", step))
-        t += step
+def mouth_sequence(i, wav: Path, dur, work: Path):
+    """Concat-demuxer entries: the mouth shape follows the loudness of the voice."""
+    from align import mouth_frames
+
+    shapes = mouth_frames(wav, FPS)
+    total = int(round((dur + GAP) * FPS))
+    shapes = (shapes + [0] * total)[:total]
+    entries, start = [], 0
+    for f in range(1, total + 1):
+        if f == total or shapes[f] != shapes[start]:
+            entries.append((work / f"s{i:02d}_{shapes[start]}.png", (f - start) / FPS))
+            start = f
     return entries
 
 
@@ -135,8 +136,8 @@ def main():
 
     print("2/4 frames")
     render_frames(script, work)
-    for i, (_, dur, _, words) in enumerate(timeline):
-        concat += mouth_sequence(i, dur, words, work)
+    for i, (_, dur, _, _) in enumerate(timeline):
+        concat += mouth_sequence(i, work / f"a{i:02d}.wav", dur, work)
 
     print("3/4 captions")
     (work / "captions.ass").write_text(build_ass(timeline), encoding="utf-8")
