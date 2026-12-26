@@ -20,9 +20,14 @@ VOICES = {
     "km": {"you": "km-KH-PisethNeural", "host": "km-KH-SreymomNeural"},
 }
 PITOU_URL = os.environ.get("PITOU_TTS_URL", "https://tts.pitouai.com")
+# Pitou AI Voice profile names per language. Khmer: the mascot speaks with the
+# "Pitou  AB" voice (two spaces in the profile name) and the viewer character
+# with the deep "Narrator" voice. Override with PITOU_VOICE_<YOU|HOST>[_KM].
 PITOU_VOICES = {
-    "you": os.environ.get("PITOU_VOICE_YOU", "Jot Narrator"),
-    "host": os.environ.get("PITOU_VOICE_HOST", "HH_ScrollStopper_VO_EN"),
+    "en": {"you": os.environ.get("PITOU_VOICE_YOU", "Jot Narrator"),
+           "host": os.environ.get("PITOU_VOICE_HOST", "HH_ScrollStopper_VO_EN")},
+    "km": {"you": os.environ.get("PITOU_VOICE_YOU_KM", "Narrator"),
+           "host": os.environ.get("PITOU_VOICE_HOST_KM", "Pitou  AB")},
 }
 ESPEAK = {"you": ("en-us+m3", 175), "host": ("en-us+f3", 165)}
 
@@ -48,11 +53,11 @@ def _even_words(text: str, dur: float, lead: float = 0.05):
     return out
 
 
-def _pitou(text: str, speaker: str, raw: Path, wav: Path):
+def _pitou(text: str, voice: str, raw: Path, wav: Path):
     """Pitou AI Voice: text in, WAV back. Trims the silence at both ends."""
     req = urllib.request.Request(
         f"{PITOU_URL}/api/tts",
-        data=json.dumps({"text": text, "voice": PITOU_VOICES[speaker]}).encode(),
+        data=json.dumps({"text": text, "voice": voice}).encode(),
         headers={"X-API-Key": os.environ["PITOU_TTS_KEY"], "Content-Type": "application/json"},
     )
     with urllib.request.urlopen(req, timeout=300) as r:
@@ -86,7 +91,7 @@ def synth(text: str, speaker: str, lang: str, out_base: Path, engine: str = "aut
     """Write out_base.wav and return (wav_path, duration_s, words)."""
     wav = out_base.with_suffix(".wav")
     meta = out_base.with_suffix(".json")
-    voice = PITOU_VOICES[speaker] if os.environ.get("PITOU_TTS_KEY") or engine == "pitou" else speaker
+    voice = PITOU_VOICES[lang][speaker] if os.environ.get("PITOU_TTS_KEY") or engine == "pitou" else speaker
     key = f"{engine}|{lang}|{voice}|{text}"
     if meta.exists() and wav.exists():  # same line, same voice: reuse the audio, redo the timing
         cached = json.loads(meta.read_text())
@@ -99,7 +104,7 @@ def synth(text: str, speaker: str, lang: str, out_base: Path, engine: str = "aut
     words, from_edge = None, False
     if engine == "pitou" or (engine == "auto" and os.environ.get("PITOU_TTS_KEY")):
         try:
-            _pitou(text, speaker, out_base.with_suffix(".raw.wav"), wav)
+            _pitou(text, PITOU_VOICES[lang][speaker], out_base.with_suffix(".raw.wav"), wav)
             words = []
         except Exception as e:
             if engine == "pitou":

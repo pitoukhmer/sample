@@ -18,7 +18,11 @@ When the "Review short: …" issue arrives, open the run link and download the a
 
 ## Language
 
-English is the default. Khmer works too: set `language: km` in a topic brief, or choose `km` when you run the workflow by hand. Claude then writes the dialogue in spoken Khmer, the voices switch to the Khmer neural voices (Piseth and Sreymom), and the captions show the English translation. Claude's Khmer is good but not native-perfect, so have a Khmer speaker check the first few before you post.
+English is the default. For Khmer, set `language: km` in a topic brief, or choose `km` when you run the workflow by hand. Claude then writes the dialogue in spoken Khmer, the title on screen is Khmer, and the captions show the English translation.
+
+The Khmer voices are fixed: the PITOU mascot speaks with the "Pitou  AB" profile (the name has two spaces) and the viewer character with the deep "Narrator" profile, both from Pitou AI Voice. They are set in `pipeline/tts.py` and in the workflow as `PITOU_VOICE_HOST_KM` and `PITOU_VOICE_YOU_KM`. A Khmer sample is in `samples/podcast-clipper-km/video.mp4`.
+
+Claude's Khmer is good but not native-perfect, so read every line before you post. In Khmer videos the caption highlight is not word-by-word, because the captions are the English translation of what is being said.
 
 ## Running it locally
 

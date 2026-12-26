@@ -43,7 +43,7 @@ def render_frames(script: VideoScript, work: Path):
             for mouth in (0, 1, 2):
                 data = {**sc.model_dump(), "hook_title": script.hook_title,
                         "hook_highlight": script.hook_highlight, "host_name": HOST_NAME, "mouth": mouth}
-                page.evaluate("s => setScene(s)", data)
+                page.evaluate("s => { setScene(s); return document.fonts.ready.then(() => true); }", data)
                 page.screenshot(path=str(work / f"s{i:02d}_{mouth}.png"))
         browser.close()
 
