@@ -1,6 +1,6 @@
 # Review before posting
 
-Video: `video.mp4` (50s)
+Video: `video.mp4` (49s)
 
 ## Check these claims
 - [ ] Repo README still says free, MIT, no watermark, no per-clip credits

@@ -2,14 +2,15 @@
 
 Every morning a GitHub Action takes the next idea from `topics/`, has Claude write a 60-second "you vs. the AI mascot" script in the same format as the reference videos (breakdown in `VIDEO_BREAKDOWN.md`), and renders it to a 1080x1920 MP4 with voiceover and word-highlighted captions. It then opens a GitHub issue with the download link, the post caption and a fact-check list. Your part is to watch it, tick the boxes and post it.
 
-A sample render made in this repo is in `samples/podcast-clipper/video.mp4`. It uses the offline robot voice because the build sandbox has no internet. The daily job uses natural Microsoft neural voices.
+A sample render made in this repo is in `samples/podcast-clipper/video.mp4`, voiced with Pitou AI Voice (tts.pitouai.com): "Jot Narrator" for the viewer and "HH_ScrollStopper_VO_EN" for the mascot.
 
 ## One-time setup (about 15 minutes)
 
 1. Get an Anthropic API key at console.anthropic.com, then go to this repo on GitHub and open Settings → Secrets and variables → Actions → New repository secret. Name it `ANTHROPIC_API_KEY`. One script costs a few cents.
-2. Copy `topics/EXAMPLE.yml` to a new file such as `topics/001-clip-generator.yml` and edit it. Put only facts you copied from the tool's README under `facts:`, because the script is not allowed to claim anything else. Add 5 to 10 topics so the queue never runs dry.
-3. Go to the Actions tab, open "Daily short (shorts-autopilot)" and click Run workflow to test it. After that it runs every day at 08:17 Phnom Penh time.
-4. Set up the comment-to-DM reply on each platform (ManyChat for Instagram and TikTok) so the keyword in the video (for example CLIPS) sends the link automatically.
+2. To use your own voices, add a second secret named `PITOU_TTS_KEY` with a Pitou AI Voice API key. The two voices are set by `PITOU_VOICE_YOU` and `PITOU_VOICE_HOST` in `.github/workflows/daily-short.yml` (any profile name from your account). Without the key the job uses the free Microsoft Edge voices.
+3. Copy `topics/EXAMPLE.yml` to a new file such as `topics/001-clip-generator.yml` and edit it. Put only facts you copied from the tool's README under `facts:`, because the script is not allowed to claim anything else. Add 5 to 10 topics so the queue never runs dry.
+4. Go to the Actions tab, open "Daily short (shorts-autopilot)" and click Run workflow to test it. After that it runs every day at 08:17 Phnom Penh time.
+5. Set up the comment-to-DM reply on each platform (ManyChat for Instagram and TikTok) so the keyword in the video (for example CLIPS) sends the link automatically.
 
 ## Your daily routine (about 3 minutes)
 
@@ -35,7 +36,7 @@ You can also skip the API and ask Claude Code in chat to "write a script.json fo
 
 `pipeline/write_script.py` sends the topic brief to Claude (`claude-opus-5-5`, structured output) with the format rules: hook with a number, the GitHub reveal, the "what's the catch" beat, three steps, a twist, and a comment CTA. The output follows `pipeline/schema.py`. Claude has to list anything unverified under `claims_to_verify` and is told never to make earnings claims or name clients.
 
-`pipeline/tts.py` voices each line with edge-tts and records the timing of every word. If edge-tts can't connect, it falls back to espeak-ng.
+`pipeline/tts.py` voices each line. It uses Pitou AI Voice when `PITOU_TTS_KEY` is set, otherwise edge-tts, and falls back to espeak-ng if neither connects. Pitou AI Voice returns no word timings, so the caption highlight is estimated from word length.
 
 `pipeline/make_video.py` draws each scene (`pipeline/scene.html`: hook title, card, speaker tag, mascot) in headless Chromium. The mouth flaps while a line is spoken, karaoke captions are burned in with ffmpeg, and it writes `video.mp4`, `caption.txt` and `REVIEW.md`.
 

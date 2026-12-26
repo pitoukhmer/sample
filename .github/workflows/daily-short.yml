@@ -36,6 +36,11 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           HOST_NAME: PITOU
+          # Optional: voice the video with Pitou AI Voice (tts.pitouai.com).
+          # Without this secret the job uses the free Edge voices.
+          PITOU_TTS_KEY: ${{ secrets.PITOU_TTS_KEY }}
+          PITOU_VOICE_YOU: Jot Narrator
+          PITOU_VOICE_HOST: HH_ScrollStopper_VO_EN
         run: |
           python pipeline/run_next.py --lang "${{ github.event.inputs.lang || 'en' }}" | tee run.log
           echo "dir=$(grep READY_DIR= run.log | cut -d= -f2)" >> "$GITHUB_OUTPUT"

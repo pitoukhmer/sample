@@ -1,7 +1,7 @@
 """Render a script.json into a finished 1080x1920 MP4 with voiceover and captions.
 
 Usage:
-    python pipeline/make_video.py out/<slug>/script.json [--lang en|km] [--tts auto|edge|espeak]
+    python pipeline/make_video.py out/<slug>/script.json [--lang en|km] [--tts auto|pitou|edge|espeak]
 
 Writes next to the script:
     video.mp4      the short, ready to upload
@@ -114,7 +114,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script")
     ap.add_argument("--lang", default="en", choices=["en", "km"])
-    ap.add_argument("--tts", default="auto", choices=["auto", "edge", "espeak"])
+    ap.add_argument("--tts", default="auto", choices=["auto", "pitou", "edge", "espeak"])
     a = ap.parse_args()
 
     script_path = Path(a.script)

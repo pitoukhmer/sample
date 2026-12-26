@@ -1,18 +1,28 @@
 """Voiceover for each scene, with per-word timings for karaoke captions.
 
-Primary engine: Microsoft Edge neural voices via the free `edge-tts` package
-(natural voices, English and Khmer). Fallback: espeak-ng (robotic, offline),
-used only when Edge is unreachable, e.g. inside a locked-down sandbox.
+Engines:
+  pitou   Pitou AI Voice (tts.pitouai.com). Used when PITOU_TTS_KEY is set.
+          Voices come from PITOU_VOICE_YOU / PITOU_VOICE_HOST (profile names).
+  edge    Microsoft Edge neural voices via the free `edge-tts` package.
+  espeak  espeak-ng (robotic, offline), last-resort fallback.
+"auto" tries them in that order.
 """
 import asyncio
 import json
+import os
 import shutil
 import subprocess
+import urllib.request
 from pathlib import Path
 
 VOICES = {
     "en": {"you": "en-US-AndrewNeural", "host": "en-US-AvaNeural"},
     "km": {"you": "km-KH-PisethNeural", "host": "km-KH-SreymomNeural"},
+}
+PITOU_URL = os.environ.get("PITOU_TTS_URL", "https://tts.pitouai.com")
+PITOU_VOICES = {
+    "you": os.environ.get("PITOU_VOICE_YOU", "Jot Narrator"),
+    "host": os.environ.get("PITOU_VOICE_HOST", "HH_ScrollStopper_VO_EN"),
 }
 ESPEAK = {"you": ("en-us+m3", 175), "host": ("en-us+f3", 165)}
 
@@ -38,6 +48,21 @@ def _even_words(text: str, dur: float, lead: float = 0.05):
     return out
 
 
+def _pitou(text: str, speaker: str, raw: Path, wav: Path):
+    """Pitou AI Voice: text in, WAV back. Trims the silence at both ends."""
+    req = urllib.request.Request(
+        f"{PITOU_URL}/api/tts",
+        data=json.dumps({"text": text, "voice": PITOU_VOICES[speaker]}).encode(),
+        headers={"X-API-Key": os.environ["PITOU_TTS_KEY"], "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=300) as r:
+        raw.write_bytes(r.read())
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                    f"{trim},areverse,{trim},areverse,loudnorm=I=-16:TP=-1.5",
+                    "-ar", "44100", "-ac", "1", str(wav)], check=True)
+
+
 async def _edge(text: str, voice: str, mp3: Path):
     import edge_tts
 
@@ -61,7 +86,15 @@ def synth(text: str, speaker: str, lang: str, out_base: Path, engine: str = "aut
     """Write out_base.wav and return (wav_path, duration_s, words)."""
     wav = out_base.with_suffix(".wav")
     words = None
-    if engine in ("auto", "edge"):
+    if engine == "pitou" or (engine == "auto" and os.environ.get("PITOU_TTS_KEY")):
+        try:
+            _pitou(text, speaker, out_base.with_suffix(".raw.wav"), wav)
+            words = []
+        except Exception as e:
+            if engine == "pitou":
+                raise
+            print(f"  Pitou AI Voice failed ({type(e).__name__}: {e}); trying edge-tts")
+    if words is None and engine in ("auto", "edge"):
         try:
             mp3 = out_base.with_suffix(".mp3")
             words = asyncio.run(_edge(text, VOICES[lang][speaker], mp3))
