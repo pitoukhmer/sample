@@ -1,6 +1,6 @@
 # MASTER STATE — CUBE–RC ZERO
 
-Updated: 2026-12-20 (session 1). Resume from here after any context reset: read this file, then TASK_BOARD.csv, then DECISION_LOG.md.
+Updated: 2026-12-27. Resume from here after any context reset: read this file, then TASK_BOARD.csv, then DECISION_LOG.md.
 
 ## Objective
 A real, cash-safe specialist cube and hobby RC business in Phnom Penh on the founder's existing online store, US$20,000 released through gates.
@@ -29,7 +29,7 @@ VAT registration (model switch). Duty rates (7% placeholder in examples). Every 
 | No Khmer font | Burned-in Khmer captions | MED-002 |
 
 ## Approvals pending
-A-003 granted 2026-12-20; messages are send-ready in `05_OPERATIONS/A-003_SEND_READY.md` and not yet sent. A-001, A-002, A-004, A-005, A-006 pending.
+A-003 granted 2026-12-20, then closed by D-017. A-002 granted 2026-12-27; RFQs are send-ready, not yet sent. A-001, A-004, A-005, A-006 pending.
 
 ## Artifacts
 | Area | File | Verified how |

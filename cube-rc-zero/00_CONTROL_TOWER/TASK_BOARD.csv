@@ -18,7 +18,7 @@ FIN-004,Finance,Replace assumptions with written quotations in LANDED_COST,SHARE
 FIN-005,Finance,First purchase decision memo (buy / no-buy per SKU),AI,FIN-004;FIN-003,P0,S,BLOCKED,03_FINANCE/,Model decision column + founder approval,Yes,2027-01-25
 SRC-001,Sourcing,Supplier candidate comparison,AI,RES-005,P0,S,DONE,02_SOURCING/SOURCING_DECISIONS.md,Links to candidate rows,No,2026-12-20
 SRC-002,Sourcing,RFQ follow-up negotiation sample PO inspection scripts EN/ZH,AI,CT-001,P0,M,DONE,02_SOURCING/RFQ_AND_NEGOTIATION_PACK.md,Drafts only; none sent,No,2026-12-20
-SRC-003,Sourcing,Send first RFQs (Cubezz + ZiiCube + GAN + FMS + Huina),HUMAN,A-002,P0,S,WAITING APPROVAL (H-004),02_SOURCING/A-002_RFQ_SEND_READY.md,Sent screenshots,Yes A-002,2026-12-29
+SRC-003,Sourcing,Send first RFQs (Cubezz + ZiiCube + GAN + FMS + Huina),HUMAN,A-002,P0,S,APPROVED 2026-12-27; founder to send (H-004),02_SOURCING/A-002_RFQ_SEND_READY.md,Sent screenshots,Granted A-002,2026-12-29
 SRC-004,Sourcing,Collect replies and fill RFQ and SUPPLIERS tabs,SHARED,SRC-003,P0,M,BLOCKED,Master workbook,Reply files in evidence folder,No,2027-01-12
 SRC-005,Sourcing,GSXT registry check and entity/bank match,SHARED,SRC-004,P0,S,BLOCKED,SUPPLIERS tab,Dated screenshots,No,2027-01-15
 SRC-006,Sourcing,Paid samples order,HUMAN,SRC-005,P0,S,BLOCKED,04_Samples,Receipt + tracking,Yes (spend),2027-01-18

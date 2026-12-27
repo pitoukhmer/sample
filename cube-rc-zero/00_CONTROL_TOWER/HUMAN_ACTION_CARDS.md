@@ -28,7 +28,7 @@ Full list of human tasks is in TASK_BOARD.csv. Only three are shown at a time.
 - What I do next: log replies as QUOTED rows in PRICE_SNAPSHOTS, update the market map and decision D-010 and D-013, re-rank the content calendar.
 - Fallback: if a seller does not reply in 48 hours, record "no reply" and the time; that is itself a service benchmark.
 
-## H-004 Approve and send the supplier RFQs
+## H-004 Send the supplier RFQs (A-002 approved 2026-12-27)
 - Outcome: the first real quotations, so prices and margins stop being assumptions. Why now: with compliance handled by you (D-017), supplier prices are the main thing between today and a buy decision. Depends on: nothing. Time: 30 to 40 minutes. Cost cap: $0.
 - Steps:
   1. Open `02_SOURCING/A-002_RFQ_SEND_READY.md`. Fill your business name and contact in each message.
