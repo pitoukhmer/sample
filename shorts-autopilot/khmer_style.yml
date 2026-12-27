@@ -15,7 +15,7 @@ words:
   - {meaning: "AI",                 say: "អេអាយ",        status: draft}
   - {meaning: "clip (short video)", say: "ឃ្លីប",          status: draft}
   - {meaning: "podcast",            say: "ផតខាស",        status: draft}
-  - {meaning: "API key",            say: "សោ អេអាយ",     status: draft}
+  - {meaning: "API / API key",      say: "អេ.ភី.អាយ",     status: confirmed}
   - {meaning: "open source",        say: "កូដបើកចំហ",     status: draft}
   - {meaning: "free",               say: "ឥតគិតថ្លៃ",      status: draft}
   - {meaning: "watermark",          say: "ឡូហ្គោបិទលើវីដេអូ", status: draft}
@@ -24,7 +24,8 @@ words:
   - {meaning: "comment (verb)",     say: "សរសេរខមិន",     status: draft}
 
 # Wording that sounded wrong. Claude must not use these again.
-avoid: []
+avoid:
+  - {wrong: "សោ អេអាយ", use: "អេ.ភី.អាយ", why: "people say API, not \"AI key\""}
 #  - {wrong: "…", use: "…", why: "too formal"}
 
 # Lines you approved, as examples of the right voice. More examples = better scripts.

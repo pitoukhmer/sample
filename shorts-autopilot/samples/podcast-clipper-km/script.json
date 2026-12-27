@@ -63,7 +63,7 @@
     },
     {
       "speaker": "host",
-      "line": "អ្នកត្រូវប្រើសោ អេអាយ របស់ខ្លួនឯង។ តែប៉ុណ្ណឹង។ មានបីជំហាន។",
+      "line": "អ្នកត្រូវប្រើ អេ.ភី.អាយ របស់ខ្លួនឯង។ តែប៉ុណ្ណឹង។ មានបីជំហាន។",
       "card": {
         "type": "bullets",
         "title": "How it works",
@@ -74,11 +74,11 @@
         ],
         "active": -1
       },
-      "subtitle": "You bring your own AI key. That's it. Three steps."
+      "subtitle": "You bring your own API key. That's it. Three steps."
     },
     {
       "speaker": "host",
-      "line": "ទីមួយ។ ទាញកូដមក ហើយដាក់សោ អេអាយ របស់អ្នក។",
+      "line": "ទីមួយ។ ទាញកូដមក ហើយដាក់ អេ.ភី.អាយ របស់អ្នក។",
       "card": {
         "type": "terminal",
         "title": "terminal",
@@ -87,7 +87,7 @@
           "# then add your API key to the .env file"
         ]
       },
-      "subtitle": "One. Clone it and add your AI key."
+      "subtitle": "One. Clone it and add your API key."
     },
     {
       "speaker": "host",
@@ -195,7 +195,7 @@
     }
   ],
   "cta_keyword": "CLIPS",
-  "post_caption": "ថតផតខាស ២ ម៉ោង តែមិនទាន់បានបង្ហោះឃ្លីបមួយសោះ។\nកម្មវិធីឥតគិតថ្លៃ កូដបើកចំហនេះ សរសេរចេញពាក្យនិយាយ ជ្រើសវគ្គល្អៗ ហើយកាត់ជាវីដេអូបញ្ឈរឱ្យអ្នក។ អ្នកត្រូវប្រើសោ AI របស់ខ្លួនឯង។\nខមិន CLIPS ខ្ញុំនឹងផ្ញើលីងទៅឱ្យ។",
+  "post_caption": "ថតផតខាស ២ ម៉ោង តែមិនទាន់បានបង្ហោះឃ្លីបមួយសោះ។\nកម្មវិធីឥតគិតថ្លៃ កូដបើកចំហនេះ សរសេរចេញពាក្យនិយាយ ជ្រើសវគ្គល្អៗ ហើយកាត់ជាវីដេអូបញ្ឈរឱ្យអ្នក។ អ្នកត្រូវប្រើ API របស់ខ្លួនឯង។\nខមិន CLIPS ខ្ញុំនឹងផ្ញើលីងទៅឱ្យ។",
   "hashtags": [
     "aitools",
     "contentcreator",
