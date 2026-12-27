@@ -23,7 +23,11 @@ SRC-004,Sourcing,Collect replies and fill RFQ and SUPPLIERS tabs,SHARED,SRC-003,
 SRC-005,Sourcing,GSXT registry check and entity/bank match,SHARED,SRC-004,P0,S,BLOCKED,SUPPLIERS tab,Dated screenshots,No,2027-01-15
 SRC-006,Sourcing,Paid samples order,HUMAN,SRC-005,P0,S,BLOCKED,04_Samples,Receipt + tracking,Yes (spend),2027-01-18
 SRC-007,Sourcing,Sample tests and scorecards,SHARED,SRC-006,P0,M,BLOCKED,Scorecard,Test videos,No,2027-02-05
-COM-001,Commerce,Existing store audit,AI,H-001,P0,M,BLOCKED on input,04_COMMERCE/STORE_AUDIT.md,Checklist run with screenshots,No,2026-12-30
+COM-001,Commerce,Existing store audit (public side),AI,,P0,M,DONE 2026-12-27,04_COMMERCE/STORE_AUDIT.md,Live site opened in mobile browser; 29 products tabulated,No,2026-12-27
+COM-006,Commerce,Photograph all stocked products,HUMAN,,P0,M,OPEN,Store product pages,27 of 29 lack photos,No,2027-01-05
+COM-007,Commerce,Approve warranty and returns policy text,HUMAN,COM-001,P0,S,OPEN,04_COMMERCE/STORE_AUDIT.md,Published on help page,Yes A-005,2027-01-03
+COM-008,Commerce,Product page copy KH/EN for 29 SKUs,AI,COM-009,P1,M,BLOCKED,04_COMMERCE/,Founder read-through,Yes A-005,2027-01-08
+COM-009,Commerce,Supply real stock counts and unit costs,HUMAN,,P0,S,OPEN,KBACH_CUBE_CATALOGUE,Filled cost column,No,2027-01-02
 COM-002,Commerce,Master workbook (13 tabs),AI,CT-001,P0,S,DONE,04_COMMERCE/CUBE_RC_ZERO_Master_Workbook.xlsx,Tabs and headers listed by script,No,2026-12-20
 COM-003,Commerce,Store improvements or justified build,AI,COM-001,P1,L,BLOCKED,,Sandbox tests,Yes A-005,2027-01-20
 COM-004,Commerce,Payment provider onboarding and sandbox test,SHARED,COM-001;OPS-004,P1,M,BLOCKED,,Test payment + refund,Yes,2027-01-25

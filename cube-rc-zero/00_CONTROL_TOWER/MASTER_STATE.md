@@ -19,10 +19,13 @@ Validation, day 0. No money spent, no message sent, nothing published, no accoun
 ## Key assumptions still open
 VAT registration (model switch). Duty rates (7% placeholder in examples). Every supplier price and MOQ. Order mix. All competitor prices (snippets). KHR rate 4,000.
 
+## Store
+kbachcube.com (Kbach Cube), Kandal province, cubes only, 29 products. Audited from the public side 2026-12-27: keep and improve (D-019). Main gaps: 27 products without photos, no lesson videos, no warranty policy.
+
 ## Blockers
 | Blocker | Unblocks | Card |
 |---|---|---|
-| Existing store not in workspace: no URL, platform or export | Store audit, payments, tracking | H-001 |
+| Unit costs and real stock counts for the 29 products on kbachcube.com | Margin check, reorder plan, product copy | H-001 |
 | Web pages unreachable from this session | Primary-source evidence | A-001 or H-002 |
 | No quotations | Prices, margins, buy list, RC go or no-go | H-004 |
 | No quotations | LANDED_COST, purchase decision | A-002 |

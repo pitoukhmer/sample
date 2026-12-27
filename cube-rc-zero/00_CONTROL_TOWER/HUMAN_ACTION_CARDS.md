@@ -2,18 +2,16 @@
 
 Full list of human tasks is in TASK_BOARD.csv. Only three are shown at a time.
 
-## H-001 Give me the store and the business facts
-- Outcome: I can audit the real store and set the VAT and permit switches. Why now: every commerce task and the finance model's biggest unknown wait on it. Depends on: nothing. Time: 30 minutes. Cost cap: $0.
+## H-001 Unit costs, real stock and photos for Kbach Cube
+- Outcome: I can check the margin on every product and you fix the biggest sales gap on the site. Why now: 27 of 29 products have no photo, and I cannot tell whether $2.50 and $6.50 prices make money. Time: 20 minutes for the numbers, about 2 hours for photos. Cost cap: $0.
 - Steps:
-  1. Write the store URL and platform name (Shopify, WooCommerce, Facebook Shop, other).
-  2. In the store admin, export the last 90 days of orders and the product list as CSV. If there is no export, screenshot the order list and the product list.
-  3. Note which payment methods are live (ABA, KHQR, COD, cards).
-  4. Answer five lines: legal form (sole proprietor or company); VAT registered yes/no; taxpayer class; e-commerce permit or licence held yes/no; staff count.
-  5. Put the files in `cube-rc-zero/04_COMMERCE/store_input/` or upload them in chat. No passwords.
-- Safety: remove customer phone numbers and addresses from exports, or tell me and I will strip them before anything is saved.
-- Proof to return: URL, two exports or screenshots, the five answers.
-- What I do next: run the audit checklist in `04_COMMERCE/STORE_AUDIT.md`, set `ASSUMPTIONS!B6`, rerun the model, and return a keep/improve/build decision with a fix list.
-- Fallback: if there is no real store yet, say so. I will then compare the lowest-effort options instead of auditing.
+  1. Open `04_COMMERCE/KBACH_CUBE_CATALOGUE_2026-12-27.csv`. For each product tell me what you paid per unit and how many you really hold (every one currently shows 10). Pasting a list in chat is fine.
+  2. Tell me how many orders the store has had, and whether the admin can export them.
+  3. Photograph each stocked model on a plain background in daylight: front, in the hand, box with contents. Upload through your admin as usual.
+  4. Read the draft warranty text in `04_COMMERCE/STORE_AUDIT.md` and tell me the real number of days you want.
+- Proof to return: the cost and stock list; a note when photos are up.
+- What I do next: margin per product, a keep / reprice / drop list, the first reorder plan, and Khmer and English product copy for all 29.
+- Fallback: if you do not have costs to hand, send the supplier invoice or order screenshot and I will work them out.
 
 ## H-002 Logged-in market check and mystery shop
 - Outcome: real prices, terms and customer words replace search snippets. Why now: positioning and the RC hold rest on unconfirmed listings. Depends on: nothing. Time: 45 to 60 minutes. Cost cap: $0. Buy nothing.
