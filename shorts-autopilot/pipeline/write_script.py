@@ -57,9 +57,16 @@ Rules:
 """
 
 
+KHMER_STYLE = Path(__file__).resolve().parent.parent / "khmer_style.yml"
+
+
 def write_script(brief: dict) -> VideoScript:
     client = anthropic.Anthropic()
     user = "Topic brief (YAML):\n\n" + yaml.safe_dump(brief, allow_unicode=True, sort_keys=False)
+    if brief.get("language") == "km" and KHMER_STYLE.exists():
+        user += ("\n\nKhmer style guide from the channel owner. Follow it exactly: use the `say` spelling for "
+                 "every listed word, never use anything under `avoid`, and match the voice of `approved_lines`. "
+                 "Entries marked confirmed outrank your own judgment.\n\n" + KHMER_STYLE.read_text(encoding="utf-8"))
     response = client.messages.parse(
         model=MODEL,
         max_tokens=16000,

@@ -22,7 +22,7 @@ English is the default. For Khmer, set `language: km` in a topic brief, or choos
 
 The Khmer voices are fixed: the PITOU mascot speaks with the "Pitou  AB" profile (the name has two spaces) and the viewer character with the deep "Narrator" profile, both from Pitou AI Voice. They are set in `pipeline/tts.py` and in the workflow as `PITOU_VOICE_HOST_KM` and `PITOU_VOICE_YOU_KM`. A Khmer sample is in `samples/podcast-clipper-km/video.mp4`.
 
-Claude's Khmer is good but not native-perfect, so read every line before you post. In Khmer videos the caption highlight is not word-by-word, because the captions are the English translation of what is being said.
+`khmer_style.yml` is the Khmer style guide: preferred words, loan-word spellings the voice pronounces correctly, wording to avoid, and approved example lines. Claude reads it for every Khmer script, so put each correction there once. Claude's Khmer is good but not native-perfect, so still read every line before you post. In Khmer videos the caption highlight is not word-by-word, because the captions are the English translation of what is being said.
 
 ## Running it locally
 
