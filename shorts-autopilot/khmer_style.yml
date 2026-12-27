@@ -1,0 +1,33 @@
+# Khmer style guide for the script writer.
+# Claude reads this file every time it writes a Khmer video (language: km).
+# Every correction you make to a script goes here once, so you never make it twice.
+#
+# status: confirmed = Pitou approved it.  draft = Claude's guess, not yet checked.
+
+tone: >
+  Spoken, everyday Phnom Penh Khmer, the way two friends talk. Short sentences.
+  No formal or written-style words. The viewer character is impatient and funny;
+  the PITOU mascot is calm and a little cheeky.
+
+# Words and phrases to use. "say" is exactly what gets sent to the voice,
+# so spell loan words the way the voice pronounces them correctly.
+words:
+  - {meaning: "AI",                 say: "អេអាយ",        status: draft}
+  - {meaning: "clip (short video)", say: "ឃ្លីប",          status: draft}
+  - {meaning: "podcast",            say: "ផតខាស",        status: draft}
+  - {meaning: "API / API key",      say: "អេ.ភី.អាយ",     status: confirmed}
+  - {meaning: "open source",        say: "កូដបើកចំហ",     status: draft}
+  - {meaning: "free",               say: "ឥតគិតថ្លៃ",      status: draft}
+  - {meaning: "watermark",          say: "ឡូហ្គោបិទលើវីដេអូ", status: draft}
+  - {meaning: "vertical video",     say: "វីដេអូបញ្ឈរ",    status: draft}
+  - {meaning: "link",               say: "លីង",           status: draft}
+  - {meaning: "comment (verb)",     say: "សរសេរខមិន",     status: draft}
+
+# Wording that sounded wrong. Claude must not use these again.
+avoid:
+  - {wrong: "សោ អេអាយ", use: "អេ.ភី.អាយ", why: "people say API, not \"AI key\""}
+#  - {wrong: "…", use: "…", why: "too formal"}
+
+# Lines you approved, as examples of the right voice. More examples = better scripts.
+approved_lines: []
+#  - {km: "…", en: "…"}
