@@ -330,6 +330,12 @@ def main():
     client = Client(Budget(a.max_cost), mock=a.mock)
 
     if a.check:
+        try:
+            info = client._request("/key").get("data", {})
+            left = info.get("limit_remaining")
+            print(f"Key OK. Credit remaining: {'no limit set' if left is None else f'${left:.2f}'}\n")
+        except RuntimeError as e:
+            sys.exit(f"Key problem: {e}")
         available = client.models()
         wanted = [cfg["lead"]] + cfg["crew"]
         bad = [r for r in wanted if r["model"] not in available]

@@ -28,7 +28,7 @@ At each checkpoint press Enter to accept the lead's plan, type overrides such as
 
 ## Changing the team
 
-Everything lives in `team.json`. Swap any `model` for another OpenRouter model (for example `google/gemini-2.5-pro`), add or remove crew members, or rewrite their prompts. `house_rules` are given to every agent; they currently block Halal claims for Pitou Foods and require flagging unconfirmed prices, unverifiable earnings and client names.
+Everything lives in `team.json`. Swap any `model` for another OpenRouter model (for example `google/gemini-4-neon`), add or remove crew members, or rewrite their prompts. `house_rules` are given to every agent; they currently block Halal claims for Pitou Foods and require flagging unconfirmed prices, unverifiable earnings and client names.
 
 ## Cost
 
